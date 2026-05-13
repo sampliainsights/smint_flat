@@ -1751,6 +1751,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@3.1.0/dist/chartjs-chart-treemap.min.js"></script>
   <script
     src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -1758,6 +1759,12 @@
 
   <script>
     Chart.defaults.font.family = "'Poppins', sans-serif";
+    // Treemap extension may require explicit registration depending on build/flavor.
+    try {
+      if (typeof TreemapController !== 'undefined' && typeof TreemapElement !== 'undefined') {
+        Chart.register(TreemapController, TreemapElement);
+      }
+    } catch (_) { /* noop */ }
 
     // ── CONFIG ──
     const GSHEET_PUB_KEY = '2PACX-1vSszAR3pwP4aixm0TM_j2ObSEHArtJl8K0OT0INdFkw4k2zdqv_xBcDtU65sbZZ-06mWwpzKB1gu3j2';
@@ -1879,7 +1886,7 @@
       {
         col: 'UvrRszKOyY25oHinxVrN',
         title: '¿Sustituirías la golosina o caramelos que sueles comprar por los Smint Flats que has probado gratis con Samplia?',
-        type: 'hbar',
+        type: 'treemap',
         colorScheme: 'base',
         hideX: true,
         sideBySide: true,
@@ -2122,6 +2129,104 @@
       });
     }
 
+    function makeTreemap(id, labels, data, colors) {
+      destroyChart(id);
+      const ctx = document.getElementById(id); if (!ctx) return;
+      const total = data.reduce((a, b) => a + b, 0);
+      const isMob = window.innerWidth <= 768;
+
+      const tree = labels.map((l, i) => ({ label: String(l), value: data[i] }));
+
+      charts[id] = new Chart(ctx.getContext('2d'), {
+        type: 'treemap',
+        data: {
+          datasets: [{
+            tree,
+            key: 'value',
+            spacing: 1,
+            borderWidth: 2,
+            borderColor: '#ffffff',
+            borderRadius: 8,
+            backgroundColor: (c) => {
+              if (c.type !== 'data') return 'transparent';
+              const idx = typeof c.dataIndex === 'number' ? c.dataIndex : 0;
+              return colors[idx % colors.length];
+            },
+            labels: {
+              display: true,
+              position: 'middle',
+              align: 'center',
+              overflow: 'cut',
+              // White text inside tiles for better contrast (incl. values / percentages)
+              color: () => ['#ffffff', '#ffffff'],
+              font: (c) => {
+                if (c.type !== 'data') {
+                  return [
+                    { family: "'Poppins',sans-serif", weight: 800, size: isMob ? 10 : 12 },
+                    { family: "'Poppins',sans-serif", weight: 700, size: isMob ? 9 : 10 }
+                  ];
+                }
+                const raw = c.raw || {};
+                const lbl = (raw._data?.label ?? raw.label ?? raw.g ?? '');
+                const isLongNoHabitual = norm(lbl) === norm('No seguire comprando la que compro habitualmente');
+
+
+                return isLongNoHabitual
+                  ? [
+                    { family: "'Poppins',sans-serif", weight: 800, size: isMob ? 9 : 10 },
+                    { family: "'Poppins',sans-serif", weight: 700, size: isMob ? 8 : 9 }
+                  ]
+                  : [
+                    { family: "'Poppins',sans-serif", weight: 800, size: isMob ? 10 : 12 },
+                    { family: "'Poppins',sans-serif", weight: 700, size: isMob ? 9 : 10 }
+                  ];
+              },
+              formatter: (c) => {
+                if (c.type !== 'data') return '';
+                const raw = c.raw || {};
+                const val = (raw.v ?? raw.value ?? raw._data?.value ?? 0);
+                const lbl = (raw._data?.label ?? raw.label ?? raw.g ?? '');
+                const p = total > 0 ? Math.round(val / total * 100) : 0;
+
+                // Force the longest label to fit in exactly 2 lines (full text + value)
+                if (norm(lbl) === norm('No seguire comprando la que compro habitualmente')) {
+                  return [
+                    'No seguire comprando',
+                    `la que compro habitualmente - ${p}%`
+                  ];
+                }
+
+                return [String(lbl), `${p}%`];
+              }
+            }
+          }]
+        },
+        options: {
+          ...CHART_DEFAULTS,
+          parsing: false,
+          plugins: {
+            ...CHART_DEFAULTS.plugins,
+            tooltip: {
+              ...CHART_DEFAULTS.plugins.tooltip,
+              callbacks: {
+                title(items) {
+                  const it = items && items[0];
+                  const raw = it && it.raw ? it.raw : {};
+                  return (raw._data?.label ?? raw.label ?? raw.g ?? '');
+                },
+                label(context) {
+                  const raw = context && context.raw ? context.raw : {};
+                  const val = (raw.v ?? raw.value ?? raw._data?.value ?? 0);
+                  const p = total > 0 ? Math.round(val / total * 100) : 0;
+                  return `${val} respuestas (${p}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
     // ── COLUMN DETECTION ──
     function detectColumns(headers) {
       headers.forEach((h, idx) => {
@@ -2272,7 +2377,7 @@
             const chartId = 'dynChart_' + chartIdx;
             const card = document.createElement('div');
             card.className = 'card';
-            const heightClass = qq.chartHeight || (qq.type === 'hbar' ? 'h260' : (qq.type === 'stacked_bar' ? 'h110' : 'h220'));
+            const heightClass = qq.chartHeight || (qq.type === 'hbar' ? 'h260' : (qq.type === 'treemap' ? 'h360' : (qq.type === 'stacked_bar' ? 'h110' : 'h220')));
             card.innerHTML = `<div class="card-inner">
               <div class="card-header">
                 <div class="card-label">${qq.title}</div>
@@ -2290,7 +2395,7 @@
           const card = document.createElement('div');
           card.className = 'card';
           card.style.marginBottom = '12px';
-          const heightClass = q.chartHeight || (q.type === 'hbar' ? 'h260' : (q.type === 'stacked_bar' ? 'h110' : 'h220'));
+          const heightClass = q.chartHeight || (q.type === 'hbar' ? 'h260' : (q.type === 'treemap' ? 'h360' : (q.type === 'stacked_bar' ? 'h110' : 'h220')));
           card.innerHTML = `<div class="card-inner">
             <div class="card-header">
               <div class="card-label">${q.title}</div>
@@ -2492,6 +2597,18 @@
             ? labels.map(l => q.labelColors[l] || AZURE[0])
             : labels.map((_, idx) => AZURE[idx % AZURE.length]);
           makeStackedBar(chartId, labels, data, colors);
+        } else if (q.type === 'treemap') {
+          let colors;
+          if (q.colorScheme === 'comparison') {
+            colors = labels.map(l => getComparisonColor(l));
+          } else if (q.colorScheme === 'dark_red') {
+            colors = labels.map((_, idx) => getDarkRedGradient(idx, labels.length));
+          } else if (q.colorScheme === 'labelColors' && q.labelColors) {
+            colors = labels.map(l => q.labelColors[l] || AZURE[0]);
+          } else {
+            colors = labels.map((_, idx) => AZURE[idx % AZURE.length]);
+          }
+          makeTreemap(chartId, labels, data, colors);
         } else if (q.type === 'hbar') {
           let colors;
           if (q.colorScheme === 'comparison') {
