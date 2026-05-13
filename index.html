@@ -1,0 +1,3143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMINT Flat — Resultados de encuesta — Samplia</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      /* ===== FOUNDATION ===== */
+      --white: #ffffff;
+      --bg: #f8fafc;                              /* slate-50, slightly cooler */
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;                       /* slate-100 */
+      --border: rgba(15, 23, 42, .06);            /* slate-based, softer */
+      --border-strong: rgba(15, 23, 42, .12);
+
+      /* ===== TEXT ===== */
+      --text-primary: #0f172a;                    /* slate-900 */
+      --text-secondary: #475569;                  /* slate-600 */
+      --text-tertiary: #94a3b8;                   /* slate-400 */
+
+      /* ===== BRAND BLUE (refined sequential) ===== */
+      --brand-50:  #eff6ff;
+      --brand-100: #dbeafe;
+      --brand-200: #bfdbfe;
+      --brand-300: #93c5fd;
+      --brand-400: #60a5fa;
+      --brand-500: #3b82f6;
+      --brand-600: #2563eb;                       /* main brand */
+      --brand-700: #1d4ed8;
+      --brand-800: #1e40af;
+
+      /* ===== SEMANTIC (universal good/bad) ===== */
+      --success:        #16a34a;                  /* green-600 */
+      --success-deep:   #15803d;                  /* green-700 */
+      --success-soft:   #22c55e;                  /* green-500 */
+      --success-light:  rgba(22, 163, 74, .12);
+      --success-bg:     #f0fdf4;
+
+      --warning:        #ea580c;                  /* orange-600 */
+      --warning-soft:   #f59e0b;                  /* amber-500 */
+      --warning-light:  rgba(234, 88, 12, .12);
+      --warning-bg:     #fff7ed;
+
+      --danger:         #dc2626;                  /* red-600 */
+      --danger-deep:    #991b1b;                  /* red-800 */
+      --danger-soft:    #ef4444;                  /* red-500 */
+      --danger-light:   rgba(220, 38, 38, .12);
+      --danger-bg:      #fef2f2;
+
+      --neutral:        #64748b;                  /* slate-500 */
+      --neutral-soft:   #94a3b8;                  /* slate-400 */
+      --neutral-light:  rgba(100, 116, 139, .12);
+
+      /* ===== LEGACY ALIASES (keep JS working) ===== */
+      --accent:       var(--brand-600);
+      --accent-light: rgba(37, 99, 235, .08);
+      --accent-mid:   rgba(37, 99, 235, .15);
+      --green:        var(--success);
+      --green-light:  var(--success-light);
+      --red:          var(--danger);
+      --red-light:    var(--danger-light);
+      --amber:        var(--warning);
+      --amber-light:  var(--warning-light);
+
+      /* ===== ELEVATION ===== */
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, .04);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, .04), 0 1px 3px rgba(15, 23, 42, .06);
+      --shadow-md: 0 2px 4px rgba(15, 23, 42, .04), 0 4px 8px rgba(15, 23, 42, .06);
+      --shadow-lg: 0 4px 8px rgba(15, 23, 42, .04), 0 12px 24px rgba(15, 23, 42, .08);
+
+      /* ===== RADIUS ===== */
+      --r-xs: 6px;
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --r-xl: 20px;
+      --r-2xl: 28px;
+      --r-full: 999px;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased
+    }
+
+    /* ── SCROLL PROGRESS ── */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      z-index: 2000;
+      transition: width .1s linear
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, .85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .nav-logo {
+      height: 32px;
+      display: block;
+      opacity: .9
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: var(--r-full);
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.6s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .4;
+        transform: scale(.8)
+      }
+    }
+
+    .last-update {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      font-variant-numeric: tabular-nums
+    }
+
+    .last-update:hover {
+      color: var(--text-secondary)
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 24px 32px;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 240px
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      color: var(--text-primary)
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      font-weight: 400
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      min-width: 220px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary)
+    }
+
+    .meta-row svg {
+      flex-shrink: 0;
+      opacity: .5
+    }
+
+    .meta-row strong {
+      font-weight: 600;
+      color: var(--text-primary)
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 60px
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 40px 0 16px
+    }
+
+    .section-header:first-child {
+      margin-top: 0
+    }
+
+    .section-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary)
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border)
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-inner {
+      padding: 20px
+    }
+
+    .card-header {
+      display: flex; align-items: center;
+      margin-bottom: 16px
+    }
+
+    .card-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 4px
+    }
+
+    .card-question {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      font-weight: 400
+    }
+
+    /* ── KPI GRID ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 20px 16px 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease;
+    }
+
+    .kpi-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .kpi-card-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text-tertiary);
+      margin-bottom: 10px
+    }
+
+    .kpi-value {
+      font-size: clamp(24px, 3.5vw, 32px);
+      font-weight: 700;
+      letter-spacing: -.04em;
+      line-height: 1;
+      font-family: 'Poppins', sans-serif
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      display: none;
+    }
+
+    .kpi-card:first-child .kpi-sub {
+      display: block;
+    }
+
+    .bench-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--r-full);
+      margin-top: 6px;
+    }
+
+    .bench-tag.up {
+      background: var(--green-light);
+      color: var(--green)
+    }
+
+    .bench-tag.down {
+      background: var(--red-light);
+      color: var(--red)
+    }
+
+    .bench-tag.neutral {
+      background: var(--bg);
+      color: var(--text-tertiary)
+    }
+
+    /* ── FILTER BAR (liquid glass) ── */
+    .filter-bar {
+      background: linear-gradient(135deg, rgba(255, 255, 255, .45) 0%, rgba(255, 255, 255, .25) 50%, rgba(240, 245, 255, .35) 100%);
+      backdrop-filter: blur(24px) saturate(1.6);
+      -webkit-backdrop-filter: blur(24px) saturate(1.6);
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: var(--r-full);
+      padding: 6px 6px 6px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      box-shadow:
+        0 2px 16px rgba(0, 102, 255, .06),
+        0 1px 3px rgba(0, 0, 0, .05),
+        inset 0 1px 0 rgba(255, 255, 255, .7),
+        inset 0 -1px 0 rgba(255, 255, 255, .15);
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+      transition: box-shadow .3s, border-color .3s, background .3s;
+    }
+
+    .filter-bar.is-sticky {
+      box-shadow:
+        0 4px 24px rgba(0, 102, 255, .1),
+        0 2px 8px rgba(0, 0, 0, .06),
+        inset 0 1px 0 rgba(255, 255, 255, .8),
+        inset 0 -1px 0 rgba(255, 255, 255, .2);
+      border-color: rgba(255, 255, 255, .65);
+      background: linear-gradient(135deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .35) 50%, rgba(240, 245, 255, .45) 100%);
+    }
+
+    .filter-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      white-space: nowrap
+    }
+
+    .filter-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(0, 0, 0, .08);
+      flex-shrink: 0
+    }
+
+    .filter-select {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, .55);
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: var(--r-full);
+      padding: 6px 28px 6px 12px;
+      appearance: none;
+      outline: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%238a9bb0' d='M5 7L1 3h8z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      transition: border-color .15s, background .15s, box-shadow .15s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .filter-select:focus {
+      border-color: rgba(0, 102, 255, .4);
+      background: rgba(255, 255, 255, .75);
+      box-shadow: 0 0 0 3px rgba(0, 102, 255, .1);
+    }
+
+    /* ── CHARTS ── */
+    .chart-wrap {
+      position: relative;
+      width: 100%
+    }
+
+    .h110 {
+      height: clamp(90px, 14vw, 110px)
+    }
+
+    .h140 {
+      height: clamp(110px, 18vw, 140px)
+    }
+
+    .h180 {
+      height: clamp(140px, 22vw, 180px)
+    }
+
+    .h220 {
+      height: clamp(160px, 26vw, 220px)
+    }
+
+    .h260 {
+      height: clamp(180px, 30vw, 260px)
+    }
+
+    .h300 {
+      height: clamp(200px, 34vw, 300px)
+    }
+
+    .h360 {
+      height: clamp(260px, 40vw, 360px)
+    }
+
+    .chart-note {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-top: 8px;
+      text-align: center;
+      line-height: 1.5
+    }
+
+    /* ── GRIDS ── */
+    .g2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .g3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px
+    }
+
+    /* ── DEMOGRAPHICS LAYOUT ── */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1fr 1.15fr;
+      gap: 12px;
+    }
+    @media(max-width: 900px) {
+      .demo-grid { grid-template-columns: 1fr 1fr; }
+      .demo-grid > .demo-stats-card { grid-column: 1 / -1; }
+    }
+    @media(max-width: 600px) {
+      .demo-grid { grid-template-columns: 1fr; }
+    }
+    .demo-stats-card {
+      background: linear-gradient(160deg, var(--brand-50) 0%, var(--white) 70%);
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-stats-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      background: radial-gradient(circle, var(--brand-100), transparent 70%);
+      pointer-events: none;
+    }
+    .demo-stats-card .card-inner { position: relative; z-index: 1; }
+    .demo-stat-block {
+      padding: 14px 0;
+    }
+    .demo-stat-block:first-of-type { padding-top: 4px; }
+    .demo-stat-block:last-child { padding-bottom: 4px; }
+    .demo-stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 6px;
+    }
+    .demo-stat-value {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+      color: var(--brand-600);
+      font-variant-numeric: tabular-nums;
+    }
+    .demo-stat-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .demo-stat-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* ── MINI STATS ── */
+    .mini-stat {
+      background: var(--bg);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mini-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-tertiary)
+    }
+
+    .mini-value {
+      font-size: clamp(14px, 2.5vw, 18px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      font-family: 'Poppins', sans-serif
+    }
+
+    .mini-value.green {
+      color: var(--green)
+    }
+
+    .mini-value.red {
+      color: var(--red)
+    }
+
+    .mini-value.amber {
+      color: var(--amber)
+    }
+
+    .mini-value.blue {
+      color: var(--accent)
+    }
+
+    .mini-value.muted {
+      color: var(--text-tertiary)
+    }
+
+    .badge-panel {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(37, 99, 235, .2);
+      font-size: 12px;
+      color: var(--brand-600);
+      background: var(--brand-50);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, .05);
+    }
+
+    /* ── MINICARD (for yes/no questions) ── */
+    .minicard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+
+    .minicard-item {
+      background: var(--bg);
+      border-radius: var(--r-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform .15s;
+    }
+
+    .minicard-item:hover {
+      transform: translateY(-1px);
+    }
+
+    .minicard-item .mc-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .minicard-item .mc-value {
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: -.02em;
+    }
+
+    .minicard-item .mc-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .minicard-item .mc-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width .5s ease;
+    }
+
+    /* ── INSIGHTS ── */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px
+    }
+
+    .insight-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease;
+      overflow: hidden;
+    }
+
+    .insight-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--insight-color, var(--brand-600));
+    }
+
+    .insight-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .insight-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .insight-icon {
+      width: 38px; height: 38px;
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--insight-bg, var(--brand-50));
+      color: var(--insight-color, var(--brand-600));
+      flex-shrink: 0;
+    }
+
+    .insight-metric {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1;
+      color: var(--insight-color, var(--brand-600));
+      font-variant-numeric: tabular-nums;
+    }
+
+    .insight-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .insight-body {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .insight-body strong {
+      color: var(--insight-color, var(--brand-600));
+      font-weight: 700;
+    }
+
+    /* ── MEDIA ── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: transform .25s cubic-bezier(.4, 0, .2, 1), box-shadow .25s;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg)
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s cubic-bezier(.4, 0, .2, 1)
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.06)
+    }
+
+    .zoom-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 8px;
+      transition: background .25s;
+      pointer-events: none;
+    }
+
+    .photo-card:hover .zoom-overlay {
+      background: rgba(0, 0, 0, .25)
+    }
+
+    .zoom-btn {
+      width: 30px;
+      height: 30px;
+      background: rgba(255, 255, 255, .92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(.6);
+      transition: opacity .25s, transform .3s cubic-bezier(.175, .885, .32, 1.275);
+      color: var(--accent);
+      pointer-events: auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    }
+
+    .photo-card:hover .zoom-btn {
+      opacity: 1;
+      transform: scale(1)
+    }
+
+    .zoom-btn:hover {
+      background: #fff;
+      transform: scale(1.1) !important;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .88);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      transition: opacity .3s ease, visibility .3s ease;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-content {
+      position: relative;
+      transform: scale(.88);
+      transition: transform .4s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .lightbox.active .lightbox-content {
+      transform: scale(1)
+    }
+
+    .lightbox-content img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: var(--r-lg);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, .5);
+      display: block;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -48px;
+      right: 0;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .15);
+      color: #fff;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: var(--r-full);
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .2s, border-color .2s;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, .22);
+      border-color: rgba(255, 255, 255, .3);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border)
+    }
+
+    .footer-info {
+      font-size: 11px;
+      color: var(--text-tertiary)
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--text-primary);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: var(--r-full);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s, transform .15s, box-shadow .15s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: #1a1a1a;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md)
+    }
+
+    /* ── VIDEO EMBED ── */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: #000;
+      margin-bottom: 16px;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ── ERROR BANNER ── */
+    #dataBanner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: var(--text-primary);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 12px 18px;
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw
+    }
+
+    /* ── SPINNER ── */
+    @keyframes spin {
+      from {
+        transform: rotate(0deg)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .insight-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:768px) {
+      .nav {
+        padding: 0 16px
+      }
+
+      .hero {
+        padding: 24px 16px 20px
+      }
+
+      .main {
+        padding: 20px 16px 48px
+      }
+
+      .g2,
+      .g3 {
+        grid-template-columns: 1fr
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .last-update {
+        display: none
+      }
+
+      .filter-bar {
+        border-radius: var(--r-xl);
+        top: 56px
+      }
+
+      .filter-sep {
+        display: none
+      }
+
+      .filter-select {
+        flex: 1
+      }
+    }
+
+    @media(max-width:520px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:400px) {
+      .kpi-grid {
+        grid-template-columns: 1fr
+      }
+
+      .insight-grid {
+        grid-template-columns: 1fr
+      }
+    }
+    /* ── CONSUMPTION CONSTELLATION ── */
+    .social-section { margin-top: 0; margin-bottom: 12px; }
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media(max-width:900px) { .social-grid { grid-template-columns: 1fr; } }
+
+    .constellation-card {
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      border-radius: var(--r-2xl);
+      padding: 28px;
+      min-height: 477px;
+      background:
+        radial-gradient(circle at top left, rgba(96, 165, 250, .18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(37, 99, 235, .12), transparent 40%),
+        linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+      border: 1px solid rgba(37, 99, 235, .08);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, .04), 0 1px 3px rgba(15, 23, 42, .04);
+    }
+    .constellation-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(37, 99, 235, .06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: .5;
+      pointer-events: none;
+    }
+    .cst-mini-label {
+      position: relative; z-index: 2;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--brand-600); margin-bottom: 10px;
+    }
+    .cst-big-title {
+      position: relative; z-index: 2;
+      font-size: clamp(18px, 3vw, 30px);
+      line-height: 1.1; letter-spacing: -.03em;
+      font-weight: 700; color: var(--text-primary); max-width: 580px;
+    }
+    .cst-desc {
+      position: relative; z-index: 2;
+      margin-top: 10px; font-size: 13px;
+      line-height: 1.6; color: var(--text-secondary); max-width: 620px;
+    }
+
+    .constellation-wrap { position: relative; flex: 1; min-height: 0; margin-top: 10px; }
+
+    .connection-line {
+      position: absolute;
+      background: linear-gradient(90deg, rgba(96, 165, 250, .25), rgba(37, 99, 235, .08));
+      border-radius: 999px;
+      transform-origin: left center;
+      z-index: 1;
+    }
+
+    .bubble {
+      position: absolute;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border-radius: 50%;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,.6);
+      background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(239, 246, 255, .9));
+      box-shadow: 0 8px 28px rgba(37, 99, 235, .12), inset 0 1px 0 rgba(255,255,255,.9);
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+      cursor: pointer;
+      animation: bfloat 6s ease-in-out infinite;
+      z-index: 2;
+    }
+    .bubble:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 16px 44px rgba(37, 99, 235, .2), inset 0 1px 0 rgba(255,255,255,1);
+    }
+    .bubble::after {
+      content: '';
+      position: absolute; inset: -2px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255,255,255,.7), transparent 50%);
+      opacity: .7; pointer-events: none;
+    }
+    @keyframes bfloat { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-6px); } }
+
+    .bubble-main { width: 170px; height: 170px; }
+    .bubble-md   { width: 120px; height: 120px; }
+    .bubble-sm   { width: 92px;  height: 92px; }
+    .bubble-xs   { width: 74px;  height: 74px; }
+
+    .bubble-value {
+      font-size: clamp(16px, 2.2vw, 38px);
+      line-height: 1; font-weight: 800; letter-spacing: -.04em;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .bubble-label {
+      margin-top: 6px; font-size: 8px; font-weight: 700;
+      color: var(--text-primary); text-align: center; line-height: 1.2; padding: 0 10px;
+    }
+    .bubble-main .bubble-label { font-size: 10px; }
+
+    .b-self    { left: 38%; top: 46%; transform: translate(-50%,-50%); }
+    .b-partner { right: 12%; top: 14%; }
+    .b-family  { left: 10%; top: 18%; }
+    .b-friends { right: 18%; bottom: 10%; }
+    .b-work    { left: 16%; bottom: 12%; }
+
+    .social-side { display: flex; flex-direction: column; gap: 16px; }
+
+    .glass-card {
+      position: relative; overflow: hidden;
+      border-radius: var(--r-2xl); padding: 22px;
+      background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(248, 250, 255, .94));
+      border: 1px solid rgba(37, 99, 235, .08);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, .04), 0 1px 3px rgba(15, 23, 42, .04);
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute; top: -40%; right: -10%;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(96, 165, 250, .15), transparent 70%);
+    }
+    .metric-label {
+      position: relative; z-index: 2;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .metric-value {
+      position: relative; z-index: 2;
+      margin-top: 8px; font-size: clamp(34px, 4vw, 56px);
+      line-height: 1; letter-spacing: -.04em;
+      font-weight: 800; color: var(--text-primary);
+    }
+    .metric-desc {
+      position: relative; z-index: 2;
+      margin-top: 10px; font-size: 13px;
+      line-height: 1.55; color: var(--text-secondary);
+    }
+
+    .social-bar {
+      margin-top: 18px; height: 14px;
+      border-radius: 999px; overflow: hidden;
+      background: var(--bg-subtle); display: flex;
+    }
+    .social-bar-personal {
+      background: linear-gradient(90deg, var(--brand-500), var(--brand-700));
+      transition: width .6s ease;
+    }
+    .social-bar-shared {
+      background: linear-gradient(90deg, var(--brand-200), var(--brand-300));
+      transition: width .6s ease;
+    }
+    .social-legend {
+      margin-top: 12px; display: flex;
+      justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .social-legend-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; color: var(--text-secondary);
+    }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    .cst-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .cst-bento-card {
+      background: var(--bg);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .cst-bento-label {
+      font-size: 10px; text-transform: uppercase;
+      letter-spacing: .08em; font-weight: 700; color: var(--text-tertiary);
+    }
+    .cst-bento-value {
+      margin-top: 6px; font-size: 26px; line-height: 1;
+      letter-spacing: -.03em; font-weight: 800; color: var(--text-primary);
+    }
+    .cst-bento-desc {
+      margin-top: 8px; font-size: 12px;
+      line-height: 1.5; color: var(--text-secondary);
+    }
+
+    @media(max-width:768px) {
+      .constellation-card { min-height: auto; padding: 22px; }
+      .constellation-wrap { height: 320px; }
+      .bubble-main { width: 140px; height: 140px; }
+      .bubble-md   { width: 100px; height: 100px; }
+      .bubble-sm   { width: 80px;  height: 80px; }
+      .b-self    { left: 50%; top: 48%; }
+      .b-partner { top: 5%; right: 4%; }
+      .b-family  { top: 12%; left: 2%; }
+      .b-work    { left: 8%; bottom: 16%; }
+      .b-friends { right: 6%; bottom: 8%; }
+      .cst-bento-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── NPS ── */
+    .nps-top-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .nps-score-card {
+      background: linear-gradient(135deg, var(--brand-700) 0%, var(--brand-500) 100%);
+      border-radius: var(--r-lg);
+      padding: 22px 20px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .nps-score-card::after {
+      content: '';
+      position: absolute;
+      top: -50%; right: -30%;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(255,255,255,.15), transparent 70%);
+      pointer-events: none;
+    }
+    .nps-score-label {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      opacity: .8; margin-bottom: 10px;
+      position: relative; z-index: 1;
+    }
+    .nps-score-value {
+      font-size: 56px; font-weight: 800;
+      letter-spacing: -.04em; line-height: 1;
+      position: relative; z-index: 1;
+    }
+    .nps-score-desc {
+      font-size: 11px; opacity: .75; margin-top: 10px; line-height: 1.4;
+      position: relative; z-index: 1;
+    }
+    .nps-stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 20px;
+    }
+    .nps-stat-label {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-tertiary); margin-bottom: 10px;
+    }
+    .nps-stat-value {
+      font-size: 38px; font-weight: 800;
+      letter-spacing: -.03em; line-height: 1;
+    }
+    .nps-stat-desc {
+      font-size: 11px; color: var(--text-secondary); margin-top: 8px;
+    }
+    .nps-dist-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .nps-dist-title {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .nps-dist-legend {
+      font-size: 10px; color: var(--text-tertiary);
+    }
+    .nps-bar {
+      height: 14px; border-radius: 999px;
+      overflow: hidden; display: flex; margin-bottom: 18px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, .06);
+    }
+    .nps-bar-det { background: var(--danger); transition: width .6s ease; }
+    .nps-bar-pas { background: var(--neutral-soft); transition: width .6s ease; }
+    .nps-bar-pro { background: var(--success); transition: width .6s ease; }
+    .nps-bar-labels {
+      display: flex; justify-content: space-between;
+    }
+    .nps-bar-label { display: flex; flex-direction: column; gap: 4px; }
+    .nps-bar-label:nth-child(2) { align-items: center; }
+    .nps-bar-label:nth-child(3) { align-items: flex-end; }
+    .nps-bar-pct {
+      font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1;
+    }
+    .nps-bar-name {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    @media(max-width:768px) {
+      .nps-top-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="scrollProgress"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <img class="nav-logo" src="https://samplia.com/assets/img/Samplia.svg" alt="Samplia" />
+    <div class="nav-right">
+      <div class="live-badge">
+        <div class="live-dot"></div>En vivo
+      </div>
+      <span class="last-update" id="lastUpdate">Cargando…</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Resultados de encuesta · Samplia</div>
+        <div class="hero-title">SMINT Flat</div>
+        <div class="hero-sub">Resultados de encuesta a usuarios que probaron el producto.</div>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-row">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span><strong>Samplia Circuito de Máquinas</strong> · Madrid y Barcelona</span>
+        </div>
+        <div class="meta-row">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Del <strong>24/04/2026</strong> al <strong>28/04/2026</strong></span>
+        </div>
+        <div class="meta-row">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 12v10H4V12" />
+            <path d="M2 7h20v5H2z" />
+            <path d="M12 22V7" />
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+          </svg>
+          <span>Total Sampling: <strong>15.000 uds</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- KPI ROW -->
+    <div class="kpi-grid" style="margin-bottom:12px;">
+      <div class="kpi-card">
+        <div class="kpi-card-bar" style="background:linear-gradient(90deg,var(--brand-600),var(--brand-400));"></div>
+        <div class="kpi-label">Encuestados</div>
+        <div class="kpi-value" id="kpiTotal">—</div>
+        <div class="kpi-sub" id="kpiTotalSub">— respondieron la encuesta</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-bar" style="background:linear-gradient(90deg,var(--brand-800),var(--brand-600));"></div>
+        <div class="kpi-label">Conocían Smint</div>
+        <div class="kpi-value" id="kpiConocianSmint">—</div>
+        <div class="kpi-sub" id="kpiConocianSmintSub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-bar" style="background:linear-gradient(90deg,var(--brand-700),var(--brand-500));"></div>
+        <div class="kpi-label">Conocían Smint Flat</div>
+        <div class="kpi-value" id="kpiConocianSmintFlat">—</div>
+        <div class="kpi-sub" id="kpiConocianSmintFlatSub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-bar" style="background:linear-gradient(90deg,var(--brand-500),var(--brand-300));"></div>
+        <div class="kpi-label">Ya consumían Smint</div>
+        <div class="kpi-value" id="kpiYaConsumian">—</div>
+        <div class="kpi-sub" id="kpiYaConsumianSub">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-bar" style="background:linear-gradient(90deg,var(--success-deep),var(--success-soft));"></div>
+        <div class="kpi-label">Comprarían</div>
+        <div class="kpi-value" style="color:var(--success);" id="kpiCompra">—</div>
+        <div class="kpi-sub">"Sí, lo compraré"</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-bar" style="background:linear-gradient(90deg,var(--success-deep),var(--success));"></div>
+        <div class="kpi-label">Valoración media</div>
+        <div class="kpi-value" style="color:var(--success);" id="kpiScore">—</div>
+        <div id="kpiBenchScore"></div>
+        <div class="kpi-sub">Escala 1–10</div>
+      </div>
+    </div>
+
+    <!-- DEMOGRAPHICS -->
+    <div class="section-header" style="margin-top:36px;">
+      <div class="section-dot"></div>
+      <div class="section-title">Demográficos</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="filter-bar" style="margin-bottom:16px;">
+      <span class="filter-label">Filtrar</span>
+      <div class="filter-sep"></div>
+      <span class="filter-label" style="font-size:9px;">Género</span>
+      <select class="filter-select" id="fGender">
+        <option value="">Todos</option>
+        <option value="F">Femenino</option>
+        <option value="M">Masculino</option>
+      </select>
+      <div class="filter-sep"></div>
+      <span class="filter-label" style="font-size:9px;">Edad</span>
+      <select class="filter-select" id="fAge">
+        <option value="">Todas</option>
+        <option value="18-24">18-24</option>
+        <option value="25-34">25-34</option>
+        <option value="35-44">35-44</option>
+        <option value="45-54">45-54</option>
+        <option value="55-64">55-64</option>
+        <option value="65+">65+</option>
+      </select>
+      <div class="filter-sep"></div>
+      <span class="filter-label" style="font-size:9px;">Sabor</span>
+      <select class="filter-select" id="fSabor">
+        <option value="">Todos</option>
+      </select>
+    </div>
+
+    <div class="demo-grid" style="margin-bottom:12px;">
+      <!-- Quick stats column -->
+      <div class="card demo-stats-card">
+        <div class="card-inner">
+          <div class="card-header"><div class="card-label">Resumen demográfico</div></div>
+          <div class="demo-stat-block">
+            <div class="demo-stat-label">Edad promedio</div>
+            <div class="demo-stat-value" id="edadMediaValue">—</div>
+            <div class="demo-stat-sub">años</div>
+          </div>
+          <div class="demo-stat-divider"></div>
+          <div class="demo-stat-block">
+            <div class="demo-stat-label">Moda de la edad</div>
+            <div class="demo-stat-value" id="edadModaValue">—</div>
+            <div class="demo-stat-sub">edad más frecuente</div>
+          </div>
+          <div class="demo-stat-divider"></div>
+          <div class="demo-stat-block">
+            <div class="demo-stat-label">Rango dominante</div>
+            <div class="demo-stat-value" id="rangoDomValue" style="font-size:clamp(20px, 2.6vw, 26px);">—</div>
+            <div class="demo-stat-sub" id="rangoDomSub">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gender doughnut -->
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-header"><div class="card-label">Distribución por género</div></div>
+          <div class="chart-wrap h260"><canvas id="chartGenero"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Age distribution -->
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-header"><div class="card-label">Distribución por rango de edad</div></div>
+          <div class="chart-wrap h260"><canvas id="chartEdad"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- SURVEY QUESTIONS -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <div class="section-title">Experiencia con el producto</div>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- Charts rendered dynamically -->
+    <div id="dynamicCharts"></div>
+
+    <!-- MEDIA -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <div class="section-title">Media de la campaña</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div class="card-inner">
+        <div class="card-label" style="margin-bottom:12px;">Vídeo de la campaña</div>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/AxT3kc6K06E?si=3RJgX0QnEKNYc1Ut"
+            title="Vídeo de la campaña SMINT Flat"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div class="card-inner">
+        <div class="card-label" style="margin-bottom:12px;">Fotos de la campaña</div>
+        <div class="photo-grid">
+          <div class="photo-card"
+            onclick="openLightbox('https://lh3.googleusercontent.com/d/1qKfkGkDMRTh1-1yq9qS4OI7GgqJarOH9')">
+            <img src="https://lh3.googleusercontent.com/d/1qKfkGkDMRTh1-1yq9qS4OI7GgqJarOH9" alt="Campaña 1"
+              loading="lazy">
+            <div class="zoom-overlay">
+              <div class="zoom-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg></div>
+            </div>
+          </div>
+          <div class="photo-card"
+            onclick="openLightbox('https://lh3.googleusercontent.com/d/1ol_DNIFIMqW1Ik9t4OPUMhMo7TNEdq4G')">
+            <img src="https://lh3.googleusercontent.com/d/1ol_DNIFIMqW1Ik9t4OPUMhMo7TNEdq4G" alt="Campaña 2"
+              loading="lazy">
+            <div class="zoom-overlay">
+              <div class="zoom-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg></div>
+            </div>
+          </div>
+          <div class="photo-card"
+            onclick="openLightbox('https://lh3.googleusercontent.com/d/124WTLLUekLrTmzWhEwQ5d-VtmYaNx0K7')">
+            <img src="https://lh3.googleusercontent.com/d/124WTLLUekLrTmzWhEwQ5d-VtmYaNx0K7" alt="Campaña 3"
+              loading="lazy">
+            <div class="zoom-overlay">
+              <div class="zoom-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg></div>
+            </div>
+          </div>
+          <div class="photo-card"
+            onclick="openLightbox('https://lh3.googleusercontent.com/d/1AR5brLQV8gsJfWt-igclwFEIWR2ZJS6_')">
+            <img src="https://lh3.googleusercontent.com/d/1AR5brLQV8gsJfWt-igclwFEIWR2ZJS6_" alt="Campaña 4"
+              loading="lazy">
+            <div class="zoom-overlay">
+              <div class="zoom-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg></div>
+            </div>
+          </div>
+          <div class="photo-card"
+            onclick="openLightbox('https://lh3.googleusercontent.com/d/1puPROPyj0eVY_Zs91bz_Aq9PwqvmHUle')">
+            <img src="https://lh3.googleusercontent.com/d/1puPROPyj0eVY_Zs91bz_Aq9PwqvmHUle" alt="Campaña 5"
+              loading="lazy">
+            <div class="zoom-overlay">
+              <div class="zoom-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg></div>
+            </div>
+          </div>
+          <div class="photo-card"
+            onclick="openLightbox('https://lh3.googleusercontent.com/d/1NR0EzU2lC-j3OJuoq-LFO_xCHSPdbkec')">
+            <img src="https://lh3.googleusercontent.com/d/1NR0EzU2lC-j3OJuoq-LFO_xCHSPdbkec" alt="Campaña 6"
+              loading="lazy">
+            <div class="zoom-overlay">
+              <div class="zoom-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHTS -->
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <div class="section-title">Insights de negocio</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="insight-grid" style="margin-bottom:12px;" id="insightsContainer"></div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <span class="footer-info" id="footerInfo">Total encuestados: — · Campaña 24/04/2026 – 28/04/2026</span>
+      <button class="btn-primary" id="downloadPdfBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        Descargar PDF
+      </button>
+    </div>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+        Cerrar
+      </button>
+      <img id="lightboxImg" src="" alt="Vista ampliada">
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    Chart.defaults.font.family = "'Poppins', sans-serif";
+
+    // ── CONFIG ──
+    const GSHEET_PUB_KEY = '2PACX-1vSszAR3pwP4aixm0TM_j2ObSEHArtJl8K0OT0INdFkw4k2zdqv_xBcDtU65sbZZ-06mWwpzKB1gu3j2';
+    const GSHEET_GID = '2080318018';
+    // CSV export URL (most reliable for published sheets)
+    const CSV_URL = `https://docs.google.com/spreadsheets/d/e/${GSHEET_PUB_KEY}/pub?output=csv&gid=${GSHEET_GID}`;
+    // gviz/tq endpoint (alternative)
+    const GVIZ_URL = `https://docs.google.com/spreadsheets/d/e/${GSHEET_PUB_KEY}/gviz/tq?gid=${GSHEET_GID}`;
+    // pubhtml page (last resort fallback - parse HTML table)
+    const PUBHTML_URL = `https://docs.google.com/spreadsheets/d/e/${GSHEET_PUB_KEY}/pubhtml?gid=${GSHEET_GID}&single=true`;
+    const TOTAL_SAMPLINGS = 15000;
+    const BENCH_SCORE = 7.5;
+    let allRows = [], allHeaders = [], charts = {};
+
+    // ====== UNIFIED DATA-VIZ PALETTE ======
+    // Categorical / brand-blue family (sequential, harmonised)
+    const AZURE = ['#2563eb', '#3b82f6', '#60a5fa', '#93c5fd', '#1d4ed8', '#1e40af', '#bfdbfe', '#dbeafe'];
+    // Success greens (positive metrics)
+    const GREENS = ['#15803d', '#16a34a', '#22c55e', '#4ade80', '#86efac'];
+    // Diverging scale (Red → Neutral → Green) — for ratings / comparisons / NPS
+    const DIVERGING = {
+      veryBad:  '#b91c1c',   // red-700
+      bad:      '#ef4444',   // red-500
+      neutral:  '#94a3b8',   // slate-400
+      good:     '#22c55e',   // green-500
+      veryGood: '#15803d'    // green-700
+    };
+    // Warm-to-deep red ramp (for "why not buy" reasons — all negative, varying intensity)
+    const NEGATIVE_RAMP = ['#dc2626', '#ef4444', '#f87171', '#fca5a5', '#fecaca'];
+
+    // ── Column mapping by header ID ──
+    let COL = {};
+
+
+
+    // Question definitions in order
+    const QUESTIONS = [
+      {
+        col: 've8Za9rADzmlCILMzXOV',
+        title: '¿Qué sabor de Smint Flat has probado?',
+        type: 'stacked_bar',
+        colorScheme: 'labelColors',
+        labelColors: {
+          'Berry MIx':   '#4B2178',
+          'Bubble Mint': '#C50E9B',
+          'Peppermint':  '#01177F'
+        }
+      },
+
+      {
+        col: 'v1RMIJXhhf59Q70qWiUq',
+        title: '¿Con qué frecuencia consumes caramelos o golosinas?',
+        type: 'hbar',
+        colorScheme: 'base',
+        hideX: true,
+        order: ['Todos o casi todos los días', '2 a 3 veces por semana', '1 vez por semana', 'Un par de veces al mes', 'Nunca o casi nunca'],
+        sideBySide: true
+      },
+
+      {
+        col: 'M54QjDp5zzExb6UL7XVT',
+        title: '¿Dónde la conociste?',
+        type: 'hbar',
+        colorScheme: 'base',
+        hideX: true,
+        sideBySide: true
+      },
+
+      {
+        col: 'FWcIdZljjKcxm7xlxtDV',
+        title: '¿Quién consumió los Smint Flat que recogiste gratis en Samplia?',
+        type: 'hbar',
+        colorScheme: 'base',
+        hideX: true,
+        custom: 'constellation'
+      },
+
+      {
+        col: 'dHKWe4Xe1kpgO0A8AEbJ',
+        title: 'En comparación con chuches o caramelos similares que hayas probado, ¿Cómo valorarías los Smint Flat?',
+        type: 'hbar',
+        colorScheme: 'comparison',
+        hideX: true,
+        order: ['Mucho mejor', 'Mejor', 'Igual', 'Peor', 'Mucho peor', 'No había probado nada igual'],
+        badge: { label: 'Top 2 Box', sum: ['Mucho mejor', 'Mejor'], position: 'bottom-right' }
+      },
+
+      {
+        col: 'A8SFmD4IdNVhzHkIDCLh',
+        title: 'En una escala del 1 al 10, ¿Cuánto te ha gustado?',
+        type: 'vbar_rating',
+        colorScheme: 'rating',
+        avgBadge: true,
+        badges: [
+          { label: 'No satisfechos',  scores: [1,2,3,4],    color: '#b91c1c' },
+          { label: 'Neutrales',       scores: [5,6],         color: '#94a3b8' },
+          { label: 'Satisfechos',     scores: [7,8,9,10],   color: '#22c55e' },
+          { label: 'Muy satisfechos', scores: [9,10],        color: '#15803d' }
+        ]
+      },
+
+      {
+        col: 'mjahBtVV2NTcfCGYl6Wc',
+        title: 'Después de haberlo probado, ¿Los comprarías?',
+        type: 'hbar',
+        colorScheme: 'labelColors',
+        hideX: true,
+        order: ['Definitivamente las compraré', 'Probablemente las compraré', 'No lo sé', 'Probablemente no lo compraré', 'Definitivamente no las compraré'],
+        labelColors: {
+          'Definitivamente las compraré':    '#15803d',  // very positive
+          'Probablemente las compraré':      '#22c55e',  // positive
+          'No lo sé':                        '#94a3b8',  // neutral
+          'Probablemente no lo compraré':    '#ef4444',  // negative
+          'Definitivamente no las compraré': '#b91c1c'   // very negative
+        },
+        badge: { label: 'Compradores Potenciales', sum: ['Definitivamente las compraré', 'Probablemente las compraré'], position: 'bottom-right' }
+      },
+
+      {
+        col: 'UvrRszKOyY25oHinxVrN',
+        title: '¿Sustituirías la golosina o caramelos que sueles comprar por los Smint Flats que has probado gratis con Samplia?',
+        type: 'hbar',
+        colorScheme: 'base',
+        hideX: true,
+        sideBySide: true,
+        chartHeight: 'h360'
+      },
+
+      {
+        col: 'CCyJPE5qq3UcUYU9l8mI',
+        title: '¿Por qué no lo comprarías?',
+        type: 'hbar',
+        colorScheme: 'dark_red',
+        hideX: true,
+        sideBySide: true,
+        chartHeight: 'h360'
+      },
+
+      {
+        col: 'DV9mmv6PIfbbhGcH6oth',
+        title: '¿Recomendarías a un amigo o familiar comprar este producto que has probado con Samplia?',
+        custom: 'nps'
+      }
+    ];
+
+    // ── HELPERS ──
+    function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+    function pct(n, t) { return t > 0 ? Math.round(n / t * 100) : 0; }
+    function norm(v) { return (v || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w\s,.]/g, ' ').toLowerCase().replace(/\s+/g, ' ').trim(); }
+    function getColData(rows, idx) { return idx >= 0 ? rows.map(r => (r[idx] || '').toString().trim()).filter(v => v !== '') : []; }
+    function sortedEntries(map, max = 20) { return Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, max); }
+    function countSingle(arr) { const m = {}; arr.forEach(v => { const k = v.trim(); if (k) m[k] = (m[k] || 0) + 1; }); return m; }
+    function wrapLabel(str, max = 20) {
+      if (str.length <= max) return str;
+      const words = str.split(' '); const lines = []; let cur = '';
+      for (const w of words) { if ((cur + ' ' + w).trim().length > max && cur) { lines.push(cur); cur = w; } else { cur = (cur + ' ' + w).trim(); } }
+      if (cur) lines.push(cur); return lines;
+    }
+
+    function ageGroup(val) {
+      const v = (val || '').toString().trim();
+      const groups = ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'];
+      const direct = groups.find(g => v === g || v.replace(/\s/g, '').startsWith(g.replace(/\s/g, '')));
+      if (direct) return direct;
+      const n = parseInt(v);
+      if (isNaN(n) || n < 0) return null;
+      if (n <= 24) return '18-24'; if (n <= 34) return '25-34'; if (n <= 44) return '35-44'; if (n <= 54) return '45-54'; if (n <= 64) return '55-64'; return '65+';
+    }
+
+    function getComparisonColor(label) {
+      const l = norm(label);
+
+      if (l.includes('mucho mejor')) return DIVERGING.veryGood;
+      if (l.includes('mejor') && !l.includes('mucho')) return DIVERGING.good;
+
+      if (l.includes('igual')) return DIVERGING.neutral;
+
+      if (l.includes('mucho peor')) return DIVERGING.veryBad;
+      if (l.includes('peor') && !l.includes('mucho')) return DIVERGING.bad;
+
+      // "No había probado nada igual" — neutral-positive, deep brand blue
+      if (
+        l.includes('no habia probado nada igual') ||
+        l.includes('no había probado nada igual')
+      ) {
+        return '#1e40af';
+      }
+
+      return AZURE[0];
+    }
+
+    function getRatingColor(val) {
+      // 5-step diverging scale aligned with the rating badges
+      if (val >= 1 && val <= 3)  return DIVERGING.veryBad;   // very dissatisfied
+      if (val === 4)             return DIVERGING.bad;       // dissatisfied
+      if (val >= 5 && val <= 6)  return DIVERGING.neutral;   // neutral
+      if (val >= 7 && val <= 8)  return DIVERGING.good;      // satisfied
+      if (val >= 9 && val <= 10) return DIVERGING.veryGood;  // very satisfied
+      return AZURE[0];
+    }
+
+    function getDarkRedGradient(idx, total) {
+      // Pick from the harmonized NEGATIVE_RAMP so consecutive bars stay distinguishable
+      return NEGATIVE_RAMP[Math.min(idx, NEGATIVE_RAMP.length - 1)];
+    }
+
+    // ── CHART DEFAULTS ──
+    const CHART_DEFAULTS = {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(15, 23, 42, .96)',
+          titleColor: '#fff',
+          bodyColor: '#e2e8f0',
+          titleFont: { family: "'Poppins',sans-serif", weight: 600, size: 11 },
+          bodyFont: { family: "'Poppins',sans-serif", size: 11 },
+          padding: 12,
+          cornerRadius: 10,
+          displayColors: false,
+          borderColor: 'rgba(255,255,255,.08)',
+          borderWidth: 1
+        }
+      }
+    };
+
+    // ── CHART BUILDERS ──
+    function makeBar(id, labels, data, colors, horiz = false, showDL = true, hideY = false, hideX = false) {
+      destroyChart(id);
+      const canvas = document.getElementById(id); if (!canvas) return;
+      const total = data.reduce((a, b) => a + b, 0);
+      const isMob = window.innerWidth <= 768; const fs = isMob ? 9 : 10;
+      charts[id] = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: { labels: labels.map(l => wrapLabel(String(l), horiz ? 28 : 16)), datasets: [{ data, backgroundColor: colors, borderRadius: 6, borderSkipped: false, maxBarThickness: horiz ? 28 : 56 }] },
+        options: {
+          ...CHART_DEFAULTS,
+          indexAxis: horiz ? 'y' : 'x',
+          plugins: {
+            ...CHART_DEFAULTS.plugins,
+            datalabels: showDL ? { anchor: horiz ? 'end' : 'end', align: horiz ? 'end' : 'top', formatter: v => total > 0 ? Math.round(v / total * 100) + '%' : '', font: { family: "'Poppins',sans-serif", weight: 700, size: fs }, color: '#475569', clip: false } : { display: false }
+          },
+          layout: { padding: { top: !horiz ? 18 : 0, right: horiz ? 48 : 0, left: horiz ? 2 : 0 } },
+          scales: {
+            x: { display: !hideX, grid: { display: horiz && !hideX, color: 'rgba(15,23,42,.04)', drawBorder: false }, ticks: { display: !hideX, font: { family: "'Poppins',sans-serif", size: fs }, color: '#94a3b8' }, grace: horiz ? '12%' : 0 },
+            y: { display: !hideY, grid: { color: 'rgba(15,23,42,.04)', display: !horiz, drawBorder: false }, ticks: { font: { family: "'Poppins',sans-serif", size: fs }, color: '#94a3b8' }, grace: !horiz ? '14%' : 0 }
+          }
+        },
+        plugins: [ChartDataLabels]
+      });
+    }
+
+    function makeDoughnut(id, labels, data, colors, centerText) {
+      destroyChart(id);
+      const ctx = document.getElementById(id); if (!ctx) return;
+      const total = data.reduce((a, b) => a + b, 0);
+      const isMob = window.innerWidth <= 768; const fs = isMob ? 9 : 10;
+
+      // Optional center-text plugin
+      const centerPlugin = centerText ? {
+        id: 'centerText_' + id,
+        afterDraw(chart) {
+          const { ctx: c, chartArea: { left, right, top, bottom } } = chart;
+          const cx = (left + right) / 2;
+          const cy = (top + bottom) / 2;
+          c.save();
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillStyle = '#0f172a';
+          c.font = "800 26px 'Poppins', sans-serif";
+          c.fillText(centerText.value || '', cx, cy - 6);
+          c.fillStyle = '#94a3b8';
+          c.font = "700 9px 'Poppins', sans-serif";
+          c.fillText((centerText.label || '').toUpperCase(), cx, cy + 16);
+          c.restore();
+        }
+      } : null;
+
+      charts[id] = new Chart(ctx.getContext('2d'), {
+        type: 'doughnut',
+        data: { labels: labels.map(l => wrapLabel(String(l), 22)), datasets: [{ data, backgroundColor: colors, borderWidth: 3, borderColor: '#ffffff', hoverBorderColor: '#ffffff', hoverOffset: 6 }] },
+        options: {
+          ...CHART_DEFAULTS,
+          cutout: '62%',
+          plugins: {
+            ...CHART_DEFAULTS.plugins,
+            legend: { display: true, position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', font: { family: "'Poppins',sans-serif", size: fs, weight: 500 }, color: '#475569', padding: 14 } },
+            datalabels: { display: true, formatter: v => total > 0 ? Math.round(v / total * 100) + '%' : '', font: { family: "'Poppins',sans-serif", weight: 700, size: fs + 1 }, color: '#ffffff' }
+          }
+        },
+        plugins: centerPlugin ? [ChartDataLabels, centerPlugin] : [ChartDataLabels]
+      });
+    }
+
+    function makeRatingBar(id, dist, max, colorFn) {
+      destroyChart(id);
+      const ctx = document.getElementById(id); if (!ctx) return;
+      const labels = Array.from({ length: max }, (_, i) => String(i + 1));
+      const vals = labels.map(l => dist[l] || 0);
+      const total = vals.reduce((a, b) => a + b, 0);
+      const isMob = window.innerWidth <= 768; const fs = isMob ? 9 : 10;
+      charts[id] = new Chart(ctx.getContext('2d'), {
+        type: 'bar',
+        data: { labels, datasets: [{ data: vals, backgroundColor: labels.map(l => colorFn(+l)), borderRadius: 6, borderSkipped: false, maxBarThickness: 48 }] },
+        options: {
+          ...CHART_DEFAULTS,
+          plugins: {
+            ...CHART_DEFAULTS.plugins,
+            datalabels: { display: true, anchor: 'end', align: 'top', formatter: v => total > 0 && v > 0 ? Math.round(v / total * 100) + '%' : '', font: { family: "'Poppins',sans-serif", weight: 700, size: fs }, color: '#475569', clip: false }
+          },
+          layout: { padding: { top: 18 } },
+          scales: {
+            x: { grid: { display: false, drawBorder: false }, ticks: { font: { family: "'Poppins',sans-serif", size: fs, weight: 600 }, color: '#475569' } },
+            y: { display: false, grace: '14%' }
+          }
+        },
+        plugins: [ChartDataLabels]
+      });
+    }
+
+    function makeStackedBar(id, labels, data, colors) {
+      destroyChart(id);
+      const ctx = document.getElementById(id); if (!ctx) return;
+      const total = data.reduce((a, b) => a + b, 0);
+      const isMob = window.innerWidth <= 768; const fs = isMob ? 9 : 10;
+      const datasets = labels.map((label, idx) => ({
+        label: label,
+        data: [data[idx]],
+        backgroundColor: colors[idx % colors.length],
+        borderWidth: 0,
+        borderRadius: {
+          topLeft: idx === 0 ? 10 : 0,
+          bottomLeft: idx === 0 ? 10 : 0,
+          topRight: idx === labels.length - 1 ? 10 : 0,
+          bottomRight: idx === labels.length - 1 ? 10 : 0,
+        },
+        borderSkipped: false,
+        barThickness: isMob ? 32 : 44
+      }));
+      charts[id] = new Chart(ctx.getContext('2d'), {
+        type: 'bar',
+        data: { labels: [''], datasets },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw} (${pct(ctx.raw, total)}%)` } },
+            datalabels: {
+              display: true, color: '#fff', font: { family: "'Poppins',sans-serif", weight: 700, size: fs },
+              formatter: (v, context) => {
+                const p = pct(v, total);
+                return p > 6 ? `${context.dataset.label} ${p}%` : '';
+              }
+            }
+          },
+          scales: { x: { stacked: true, display: false }, y: { stacked: true, display: false } },
+          layout: { padding: { top: 5, bottom: 5 } }
+        },
+        plugins: [ChartDataLabels]
+      });
+    }
+
+    // ── COLUMN DETECTION ──
+    function detectColumns(headers) {
+      headers.forEach((h, idx) => {
+        const hClean = (h || '').trim();
+        COL[hClean] = idx;
+      });
+      // Also detect gender and age by common names
+      const nh = headers.map(h => norm(h || ''));
+      nh.forEach((t, idx) => {
+        if (/(sexo|genero|gender|user_gender)/.test(t)) COL['_gender'] = idx;
+        if (/\b(edad|age|user_age)\b/.test(t) && !/(variedad)/.test(t)) COL['_age'] = idx;
+      });
+    }
+
+    function getIdx(colId) {
+      if (COL[colId] !== undefined) return COL[colId];
+      return -1;
+    }
+
+    // ── DYNAMIC CHART SCAFFOLDING ──
+    function buildDynamicCharts() {
+      const container = document.getElementById('dynamicCharts');
+      container.innerHTML = '';
+
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const nextQ = QUESTIONS[i + 1];
+
+        // ── CUSTOM: NPS ──
+        if (q.custom === 'nps') {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.marginBottom = '12px';
+          card.innerHTML = `<div class="card-inner">
+            <div class="card-header" style="margin-bottom:20px;">
+              <div class="card-label">${q.title}</div>
+            </div>
+            <div class="nps-top-grid">
+              <div class="nps-score-card">
+                <div class="nps-score-label">NPS Smint Flat</div>
+                <div class="nps-score-value" id="npsScore">—</div>
+                <div class="nps-score-desc">Promotores menos detractores</div>
+              </div>
+              <div class="nps-stat-card">
+                <div class="nps-stat-label">Promotores</div>
+                <div class="nps-stat-value" id="npsProPct" style="color:var(--success);">—</div>
+                <div class="nps-stat-desc" id="npsProDesc">— respuestas · 9–10</div>
+              </div>
+              <div class="nps-stat-card">
+                <div class="nps-stat-label">Pasivos</div>
+                <div class="nps-stat-value" id="npsPassPct" style="color:var(--neutral);">—</div>
+                <div class="nps-stat-desc" id="npsPassDesc">— respuestas · 7–8</div>
+              </div>
+              <div class="nps-stat-card">
+                <div class="nps-stat-label">Detractores</div>
+                <div class="nps-stat-value" id="npsDetPct" style="color:var(--danger);">—</div>
+                <div class="nps-stat-desc" id="npsDetDesc">— respuestas · 1–6</div>
+              </div>
+            </div>
+            <div>
+              <div class="nps-dist-header">
+                <span class="nps-dist-title">Distribución NPS</span>
+                <span class="nps-dist-legend">1–6 detractores · 7–8 pasivos · 9–10 promotores</span>
+              </div>
+              <div class="nps-bar">
+                <div class="nps-bar-det" id="npsBarDet" style="width:33%"></div>
+                <div class="nps-bar-pas" id="npsBarPas" style="width:34%"></div>
+                <div class="nps-bar-pro" id="npsBarPro" style="width:33%"></div>
+              </div>
+              <div class="nps-bar-labels">
+                <div class="nps-bar-label">
+                  <span class="nps-bar-pct" id="npsBarDetPct" style="color:var(--danger);">—</span>
+                  <span class="nps-bar-name" style="color:var(--danger);">Detractores</span>
+                </div>
+                <div class="nps-bar-label">
+                  <span class="nps-bar-pct" id="npsBarPassPct" style="color:var(--neutral);">—</span>
+                  <span class="nps-bar-name" style="color:var(--neutral);">Pasivos</span>
+                </div>
+                <div class="nps-bar-label">
+                  <span class="nps-bar-pct" id="npsBarProPct" style="color:var(--success);">—</span>
+                  <span class="nps-bar-name" style="color:var(--success);">Promotores</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+          container.appendChild(card);
+          continue;
+        }
+
+        // ── CUSTOM: Consumption Constellation ──
+        if (q.custom === 'constellation') {
+          const section = document.createElement('div');
+          section.className = 'social-section';
+          section.innerHTML = `
+            <div class="social-grid">
+              <!-- LEFT: Constellation Map -->
+              <div class="constellation-card">
+                <div class="cst-mini-label">Consumption Constellation</div>
+                <div class="cst-big-title">¿Quién consumió los Smint Flat?</div>
+                <div class="cst-desc">Mapa de distribución del consumo por tipo de relación con el producto.</div>
+                <div class="constellation-wrap" id="constellationMap">
+                  <!-- Bubbles populated dynamically -->
+                </div>
+              </div>
+              <!-- RIGHT: Social Index + KPIs -->
+              <div class="social-side">
+                <div class="glass-card">
+                  <div class="metric-label">Social Consumption Index</div>
+                  <div class="metric-value" id="sciPersonalPct">—</div>
+                  <div class="metric-desc" id="sciDesc">Consumo personal vs compartido</div>
+                  <div class="social-bar" id="sciBar">
+                    <div class="social-bar-personal" style="width:50%"></div>
+                    <div class="social-bar-shared" style="width:50%"></div>
+                  </div>
+                  <div class="social-legend">
+                    <div class="social-legend-item">
+                      <div class="legend-dot" style="background:linear-gradient(135deg,var(--brand-500),var(--brand-700));"></div>
+                      <span id="sciLegendPersonal">Consumo personal —%</span>
+                    </div>
+                    <div class="social-legend-item">
+                      <div class="legend-dot" style="background:linear-gradient(135deg,var(--brand-200),var(--brand-300));"></div>
+                      <span id="sciLegendShared">Compartido con otros —%</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="glass-card" id="constellationTopCard" style="margin-top:auto">
+                  <div class="metric-label">Top Consumer</div>
+                  <div class="metric-value" id="cstTopValue">—</div>
+                  <div class="metric-desc" id="cstTopDesc">—</div>
+                </div>
+              </div>
+            </div>
+            <!-- BENTO KPI CARDS -->
+            <div class="cst-bento-grid" id="constellationBento" style="display:none"></div>
+          `;
+          container.appendChild(section);
+          continue;
+        }
+
+        if (q.sideBySide && nextQ && nextQ.sideBySide) {
+          // Create a grid for two charts
+          const grid = document.createElement('div');
+          grid.className = 'g2';
+          grid.style.marginBottom = '12px';
+
+          [q, nextQ].forEach((qq, idx) => {
+            const chartIdx = i + idx;
+            const chartId = 'dynChart_' + chartIdx;
+            const card = document.createElement('div');
+            card.className = 'card';
+            const heightClass = qq.chartHeight || (qq.type === 'hbar' ? 'h260' : (qq.type === 'stacked_bar' ? 'h110' : 'h220'));
+            card.innerHTML = `<div class="card-inner">
+              <div class="card-header">
+                <div class="card-label">${qq.title}</div>
+              </div>
+              <div class="chart-wrap ${heightClass}"><canvas id="${chartId}"></canvas></div>
+            </div>`;
+            grid.appendChild(card);
+          });
+
+          container.appendChild(grid);
+          i++; // Skip nextQ
+        } else {
+          // Create a single card
+          const chartId = 'dynChart_' + i;
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.marginBottom = '12px';
+          const heightClass = q.chartHeight || (q.type === 'hbar' ? 'h260' : (q.type === 'stacked_bar' ? 'h110' : 'h220'));
+          card.innerHTML = `<div class="card-inner">
+            <div class="card-header">
+              <div class="card-label">${q.title}</div>
+            </div>
+            <div class="chart-wrap ${heightClass}"><canvas id="${chartId}"></canvas></div>
+          </div>`;
+          container.appendChild(card);
+        }
+      }
+    }
+
+    // ── RENDER ──
+    function render(rows) {
+      const total = rows.length;
+
+      // KPIs
+      const responsePct = pct(total, TOTAL_SAMPLINGS);
+      document.getElementById('kpiTotal').textContent = total.toLocaleString('es-ES');
+      document.getElementById('kpiTotalSub').textContent = `${responsePct}% del Total Sampling`;
+
+      // Conocían Smint
+      const idxConSmint = getIdx('6reDGvKtIEjQx6g1wFkw');
+      const siConSmint = getColData(rows, idxConSmint).filter(v => norm(v) === 'si').length;
+      document.getElementById('kpiConocianSmint').textContent = rows.length > 0 ? pct(siConSmint, rows.length) + '%' : '—';
+      document.getElementById('kpiConocianSmintSub').textContent = `${siConSmint} de ${rows.length} respondieron "Sí"`;
+
+      // Conocían Smint Flat
+      const idxConSmintFlat = getIdx('YfTHi7LSl4dcWgBT49du');
+      const siConSmintFlat = getColData(rows, idxConSmintFlat).filter(v => norm(v) === 'si').length;
+      document.getElementById('kpiConocianSmintFlat').textContent = rows.length > 0 ? pct(siConSmintFlat, rows.length) + '%' : '—';
+      document.getElementById('kpiConocianSmintFlatSub').textContent = `${siConSmintFlat} de ${rows.length} respondieron "Sí"`;
+
+      // Ya consumían Smint
+      const idxYaCons = getIdx('DuEV7jAWBiuZWjM2cOay');
+      const siYaCons = getColData(rows, idxYaCons).filter(v => norm(v) === 'si').length;
+      document.getElementById('kpiYaConsumian').textContent = rows.length > 0 ? pct(siYaCons, rows.length) + '%' : '—';
+      document.getElementById('kpiYaConsumianSub').textContent = `${siYaCons} de ${rows.length} respondieron "Sí"`;
+
+      // Comprarían: sum of 'Definitivamente las compraré' + 'Probablemente las compraré'
+      const idxCompraran = getIdx('mjahBtVV2NTcfCGYl6Wc');
+      const compraArr = getColData(rows, idxCompraran);
+      const compraMap = countSingle(compraArr);
+      const compraMapNorm = {};
+      Object.entries(compraMap).forEach(([k, v]) => { compraMapNorm[norm(k)] = v; });
+      const siCompra = (compraMapNorm[norm('Definitivamente las compraré')] || 0) + (compraMapNorm[norm('Probablemente las compraré')] || 0);
+      document.getElementById('kpiCompra').textContent = compraArr.length > 0 ? pct(siCompra, compraArr.length) + '%' : '—';
+
+      // Valoración media: same 1-10 rating used by the "Nota media" badge
+      const idxValoracion = getIdx('A8SFmD4IdNVhzHkIDCLh');
+      const valArr = getColData(rows, idxValoracion).map(v => parseFloat(v)).filter(v => !isNaN(v));
+      const avgScore = valArr.length > 0 ? (valArr.reduce((a, b) => a + b, 0) / valArr.length) : 0;
+      const kpiScoreEl = document.getElementById('kpiScore');
+      kpiScoreEl.textContent = valArr.length > 0 ? avgScore.toFixed(1) : '—';
+
+      // Color the score by performance vs benchmark
+      if (valArr.length > 0) {
+        let scoreColor = 'var(--success)';
+        if (avgScore < BENCH_SCORE - 1)      scoreColor = 'var(--danger)';
+        else if (avgScore < BENCH_SCORE)     scoreColor = 'var(--warning)';
+        else if (avgScore >= BENCH_SCORE + 1) scoreColor = 'var(--success-deep)';
+        kpiScoreEl.style.color = scoreColor;
+        // Sync the top bar gradient with performance
+        const valCard = kpiScoreEl.closest('.kpi-card');
+        const valBar = valCard ? valCard.querySelector('.kpi-card-bar') : null;
+        if (valBar) {
+          if (avgScore < BENCH_SCORE - 1)       valBar.style.background = 'linear-gradient(90deg,var(--danger-deep),var(--danger-soft))';
+          else if (avgScore < BENCH_SCORE)      valBar.style.background = 'linear-gradient(90deg,var(--warning),var(--warning-soft))';
+          else                                  valBar.style.background = 'linear-gradient(90deg,var(--success-deep),var(--success-soft))';
+        }
+      }
+
+      // Benchmark pill
+      const benchEl = document.getElementById('kpiBenchScore');
+      if (valArr.length > 0) {
+        const diff = avgScore - BENCH_SCORE;
+        const cls = diff > 0 ? 'up' : diff < 0 ? 'down' : 'neutral';
+        const arrow = diff > 0 ? '▲' : diff < 0 ? '▼' : '—';
+        benchEl.innerHTML = `<div class="bench-tag ${cls}">${arrow} ${Math.abs(diff).toFixed(1)} vs bench ${BENCH_SCORE}</div>`;
+      } else {
+        benchEl.innerHTML = '';
+      }
+
+      // ── GENDER CHART ──
+      const genderIdx = COL['_gender'] !== undefined ? COL['_gender'] : -1;
+      const genderArr = getColData(rows, genderIdx);
+      const genderMap = {};
+      genderArr.forEach(v => {
+        const l = norm(v);
+        let label;
+        if (l.startsWith('f') || l === 'mujer' || l === 'femenino') label = 'Femenino';
+        else if (l.startsWith('m') || l === 'hombre' || l === 'masculino') label = 'Masculino';
+        else label = v;
+        genderMap[label] = (genderMap[label] || 0) + 1;
+      });
+      const gEntries = sortedEntries(genderMap).filter(e => e[0] === 'Femenino' || e[0] === 'Masculino');
+      if (gEntries.length > 0) {
+        const gTotal = gEntries.reduce((s, e) => s + e[1], 0);
+        makeDoughnut(
+          'chartGenero',
+          gEntries.map(e => e[0]),
+          gEntries.map(e => e[1]),
+          ['#2563eb', '#93c5fd'],
+          { value: gTotal.toLocaleString('es-ES'), label: 'Personas' }
+        );
+      }
+
+      // ── AGE CHART ──
+      const ageIdx = COL['_age'] !== undefined ? COL['_age'] : -1;
+      const ageRaw = getColData(rows, ageIdx);
+      const ageGroups = { '18-24': 0, '25-34': 0, '35-44': 0, '45-54': 0, '55-64': 0, '65+': 0 };
+      const ageNums = [];
+      ageRaw.forEach(v => {
+        const grp = ageGroup(v);
+        if (grp) ageGroups[grp]++;
+        const n = parseFloat(v);
+        if (!isNaN(n)) ageNums.push(n);
+      });
+      const ageLabels = Object.keys(ageGroups);
+      const ageData = Object.values(ageGroups);
+      // Sequential blue ramp: light (younger) → dark (older) — encodes progression visually
+      const AGE_RAMP = ['#bfdbfe', '#93c5fd', '#60a5fa', '#3b82f6', '#2563eb', '#1d4ed8'];
+      makeBar('chartEdad', ageLabels, ageData, AGE_RAMP.slice(0, ageLabels.length), false, true, true);
+
+      // Age average & mode
+      if (ageNums.length > 0) {
+        const avgAge = (ageNums.reduce((a, b) => a + b, 0) / ageNums.length).toFixed(0);
+        document.getElementById('edadMediaValue').textContent = avgAge;
+        const ageCount = {};
+        ageNums.forEach(a => { const r = Math.round(a); ageCount[r] = (ageCount[r] || 0) + 1; });
+        const modeAge = Object.entries(ageCount).sort((a, b) => b[1] - a[1])[0];
+        document.getElementById('edadModaValue').textContent = modeAge ? modeAge[0] : '—';
+      }
+
+      // Dominant age range
+      const totalAgeResp = Object.values(ageGroups).reduce((a, b) => a + b, 0);
+      const domEntry = Object.entries(ageGroups).sort((a, b) => b[1] - a[1])[0];
+      const domEl = document.getElementById('rangoDomValue');
+      const domSubEl = document.getElementById('rangoDomSub');
+      if (domEl && domEntry && domEntry[1] > 0) {
+        domEl.textContent = domEntry[0];
+        const p = totalAgeResp > 0 ? Math.round(domEntry[1] / totalAgeResp * 100) : 0;
+        if (domSubEl) domSubEl.textContent = `${p}% del total · ${domEntry[1]} personas`;
+      }
+
+
+
+      // ── DYNAMIC QUESTION CHARTS ──
+      QUESTIONS.forEach((q, i) => {
+        const colKey = q.duplicate || q.col;
+        const idx = getIdx(colKey);
+        const chartId = 'dynChart_' + i;
+        const arr = getColData(rows, idx);
+        const map = countSingle(arr);
+
+        // ── Cleanup any badges/legends previously appended by a prior render ──
+        const prevCanvas = document.getElementById(chartId);
+        if (prevCanvas) {
+          const prevCardInner = prevCanvas.closest('.card-inner');
+          if (prevCardInner) {
+            prevCardInner.querySelectorAll('[data-dynamic="badge"], [data-dynamic="legend"]').forEach(el => el.remove());
+          }
+        }
+
+        // ── CUSTOM: NPS ──
+        if (q.custom === 'nps') {
+          renderNPS(arr);
+          return;
+        }
+
+        // ── CUSTOM: Consumption Constellation ──
+        if (q.custom === 'constellation') {
+          renderConstellation(arr, map);
+          return;
+        }
+
+        let entries;
+        if (q.order) {
+          const normMap = {};
+          Object.entries(map).forEach(([k, v]) => { normMap[norm(k)] = v; });
+          entries = q.order.map(label => [label, normMap[norm(label)] || 0]).filter(e => e[1] >= 0);
+          // Add any missing values that were in the data but not in the order
+          const orderedSet = new Set(q.order.map(norm));
+          Object.entries(map).forEach(([k, v]) => {
+            if (!orderedSet.has(norm(k))) entries.push([k, v]);
+          });
+        } else {
+          entries = sortedEntries(map);
+        }
+
+        if (entries.length === 0) return;
+        const labels = entries.map(e => e[0]);
+        const data = entries.map(e => e[1]);
+
+        if (q.type === 'donut') {
+          const colors = labels.map((_, idx) => AZURE[idx % AZURE.length]);
+          makeDoughnut(chartId, labels, data, colors);
+        } else if (q.type === 'stacked_bar') {
+          const colors = (q.colorScheme === 'labelColors' && q.labelColors)
+            ? labels.map(l => q.labelColors[l] || AZURE[0])
+            : labels.map((_, idx) => AZURE[idx % AZURE.length]);
+          makeStackedBar(chartId, labels, data, colors);
+        } else if (q.type === 'hbar') {
+          let colors;
+          if (q.colorScheme === 'comparison') {
+            colors = labels.map(l => getComparisonColor(l));
+          } else if (q.colorScheme === 'dark_red') {
+            colors = labels.map((_, idx) => getDarkRedGradient(idx, labels.length));
+          } else if (q.colorScheme === 'labelColors' && q.labelColors) {
+            colors = labels.map(l => q.labelColors[l] || AZURE[0]);
+          } else {
+            colors = labels.map((_, idx) => AZURE[idx % AZURE.length]);
+          }
+          makeBar(chartId, labels, data, colors, true, true, false, !!q.hideX);
+          if (q.badge) {
+            const normMap2 = {};
+            Object.entries(map).forEach(([k, v]) => { normMap2[norm(k)] = v; });
+            const badgeCount = q.badge.sum.reduce((acc, lbl) => acc + (normMap2[norm(lbl)] || 0), 0);
+            const badgePct = arr.length > 0 ? Math.round(badgeCount / arr.length * 100) : 0;
+            const canvas = document.getElementById(chartId);
+            if (canvas) {
+              const cardInner = canvas.closest('.card-inner');
+              if (q.badge.position === 'bottom-right') {
+                const pill = document.createElement('div');
+                pill.className = 'badge-pill';
+                pill.setAttribute('data-dynamic', 'badge');
+                pill.style.cssText = 'margin-left:auto; background:linear-gradient(135deg,var(--success-deep),var(--success-soft)); color:#fff; border:none; box-shadow:0 4px 12px rgba(22,163,74,.25);';
+                pill.innerHTML = `<span>${q.badge.label}</span><strong>${badgePct}%</strong>`;
+                const header = cardInner.querySelector('.card-header');
+                if (header) header.appendChild(pill);
+              } else {
+                const header = cardInner.querySelector('.card-header');
+                if (header) {
+                  const pill = document.createElement('div');
+                  pill.className = 'badge-pill';
+                  pill.setAttribute('data-dynamic', 'badge');
+                  pill.style.marginLeft = 'auto';
+                  pill.innerHTML = `<span>${q.badge.label}</span><strong>${badgePct}%</strong>`;
+                  header.appendChild(pill);
+                }
+              }
+            }
+          }
+        } else if (q.type === 'vbar') {
+          const colors = labels.map((_, idx) => AZURE[idx % AZURE.length]);
+          makeBar(chartId, labels, data, colors, false, true, true);
+        } else if (q.type === 'vbar_rating') {
+          const dist = {};
+          arr.forEach(v => { const n = parseInt(v); if (!isNaN(n) && n >= 1 && n <= 10) dist[String(n)] = (dist[String(n)] || 0) + 1; });
+          makeRatingBar(chartId, dist, 10, getRatingColor);
+          if (q.badges) {
+            const ratingTotal = arr.filter(v => { const n = parseInt(v); return !isNaN(n) && n >= 1 && n <= 10; }).length;
+            const ratingNums = arr.map(v => parseFloat(v)).filter(v => !isNaN(v) && v >= 1 && v <= 10);
+            const avg = ratingNums.length > 0 ? (ratingNums.reduce((a, b) => a + b, 0) / ratingNums.length).toFixed(1) : '—';
+            const canvas = document.getElementById(chartId);
+            if (canvas) {
+              const cardInner = canvas.closest('.card-inner');
+              const header = cardInner.querySelector('.card-header');
+              if (header) {
+                const group = document.createElement('div');
+                group.setAttribute('data-dynamic', 'badge');
+                group.style.cssText = 'margin-left:auto; display:flex; gap:8px; flex-wrap:nowrap; align-items:center; justify-content:flex-end;';
+                q.badges.forEach(b => {
+                  const count = b.scores.reduce((acc, s) => acc + (dist[String(s)] || 0), 0);
+                  const bPct = ratingTotal > 0 ? Math.round(count / ratingTotal * 100) : 0;
+                  const pill = document.createElement('div');
+                  pill.className = 'badge-pill';
+                  pill.style.cssText = `color:${b.color}; border:1px solid ${b.color}60; background:transparent; box-shadow:none; font-size:10px; padding:5px 10px; gap:5px;`;
+                  pill.innerHTML = `<span>${b.label}</span><strong>${bPct}%</strong>`;
+                  group.appendChild(pill);
+                });
+                if (q.avgBadge) {
+                  const avgPill = document.createElement('div');
+                  avgPill.className = 'badge-pill';
+                  avgPill.style.cssText = `color:var(--text-primary); border:1px solid var(--border-strong); background:transparent; box-shadow:none; font-size:10px; padding:5px 10px; gap:5px;`;
+                  avgPill.innerHTML = `<span>Nota media</span><strong>${avg}</strong>`;
+                  group.appendChild(avgPill);
+                }
+                header.appendChild(group);
+              }
+              const legend = document.createElement('div');
+              legend.setAttribute('data-dynamic', 'legend');
+              legend.style.cssText = 'display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; justify-content:center;';
+              q.badges.forEach(b => {
+                const rangeLabel = b.scores.length > 1
+                  ? `${b.scores[0]}–${b.scores[b.scores.length - 1]}`
+                  : String(b.scores[0]);
+                const item = document.createElement('div');
+                item.style.cssText = 'display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-secondary);';
+                item.innerHTML = `<span style="width:10px;height:10px;border-radius:50%;background:${b.color};flex-shrink:0;"></span><span style="color:${b.color};font-weight:700;">${b.label}</span><span>${rangeLabel}</span>`;
+                legend.appendChild(item);
+              });
+              cardInner.appendChild(legend);
+            }
+          }
+        }
+      });
+
+      // ── INSIGHTS ──
+      renderInsights(rows);
+
+      // Footer
+      document.getElementById('footerInfo').textContent = `Total encuestados: ${total.toLocaleString('es-ES')} · Campaña 24/04/2026 – 28/04/2026`;
+    }
+
+    function renderInsights(rows) {
+      const container = document.getElementById('insightsContainer');
+      const total = rows.length;
+      if (total === 0) return;
+
+      // Semantic color helper — pick green/blue/amber/red based on a numeric verdict
+      const tone = (kind) => {
+        switch (kind) {
+          case 'positive': return { color: 'var(--success)',    bg: 'var(--success-light)' };
+          case 'negative': return { color: 'var(--danger)',     bg: 'var(--danger-light)'  };
+          case 'warning':  return { color: 'var(--warning)',    bg: 'var(--warning-light)' };
+          case 'info':
+          default:         return { color: 'var(--brand-600)',  bg: 'var(--brand-50)'      };
+        }
+      };
+
+      const insights = [];
+
+      // ── Insight 1: Purchase intent (Comprarían) ──
+      const idxCompraran = getIdx('mjahBtVV2NTcfCGYl6Wc');
+      const compraArr = getColData(rows, idxCompraran);
+      const compraMap = countSingle(compraArr);
+      const compraMapNorm = {};
+      Object.entries(compraMap).forEach(([k, v]) => { compraMapNorm[norm(k)] = v; });
+      const siCompra = (compraMapNorm[norm('Definitivamente las compraré')] || 0) + (compraMapNorm[norm('Probablemente las compraré')] || 0);
+      const pCompra = compraArr.length > 0 ? pct(siCompra, compraArr.length) : 0;
+      const compraKind = pCompra >= 65 ? 'positive' : pCompra >= 45 ? 'info' : 'warning';
+      insights.push({
+        metric: pCompra + '%',
+        kind: compraKind,
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+        title: 'Intención de compra sólida',
+        body: `<strong>${pCompra}%</strong> de los encuestados declara que comprará el producto tras probarlo, lo que indica un fuerte potencial de conversión del sampling a venta real.`
+      });
+
+      // ── Insight 2: Average rating vs benchmark ──
+      const idxValoracion = getIdx('A8SFmD4IdNVhzHkIDCLh');
+      const valArr = getColData(rows, idxValoracion).map(v => parseFloat(v)).filter(v => !isNaN(v));
+      const avgScore = valArr.length > 0 ? (valArr.reduce((a, b) => a + b, 0) / valArr.length) : 0;
+      const avgStr = valArr.length > 0 ? avgScore.toFixed(1) : '—';
+      let scoreKind = 'info';
+      if (avgScore >= BENCH_SCORE + 1)       scoreKind = 'positive';
+      else if (avgScore >= BENCH_SCORE)      scoreKind = 'positive';
+      else if (avgScore >= BENCH_SCORE - 1)  scoreKind = 'warning';
+      else if (avgScore > 0)                 scoreKind = 'negative';
+      insights.push({
+        metric: avgStr + (valArr.length > 0 ? '/10' : ''),
+        kind: scoreKind,
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        title: avgScore >= BENCH_SCORE ? 'Valoración por encima del benchmark' : 'Valoración por debajo del benchmark',
+        body: `La puntuación media de <strong>${avgStr}/10</strong> se sitúa ${avgScore >= BENCH_SCORE ? 'por encima' : 'por debajo'} del benchmark de ${BENCH_SCORE}, reflejando ${avgScore >= BENCH_SCORE ? 'una buena acogida del producto' : 'margen de mejora en la experiencia'} entre los consumidores.`
+      });
+
+      // ── Insight 3: Brand awareness — % new consumers ──
+      const idxConSmint = getIdx('6reDGvKtIEjQx6g1wFkw');
+      const conSmintArr = getColData(rows, idxConSmint);
+      const noConocia = conSmintArr.filter(v => norm(v).startsWith('no')).length;
+      const pNoConocia = conSmintArr.length > 0 ? pct(noConocia, conSmintArr.length) : 0;
+      const newKind = pNoConocia >= 50 ? 'positive' : pNoConocia >= 25 ? 'info' : 'warning';
+      insights.push({
+        metric: pNoConocia + '%',
+        kind: newKind,
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        title: 'Captación de nuevos consumidores',
+        body: `<strong>${pNoConocia}%</strong> de los usuarios no conocían previamente la marca Smint. La activación ha funcionado como puerta de entrada para nuevos consumidores y amplía la base de clientes potenciales.`
+      });
+
+      // ── Insight 4: Demographics — avg age ──
+      const ageIdx = COL['_age'] !== undefined ? COL['_age'] : -1;
+      const ageRaw = getColData(rows, ageIdx);
+      const ageNums = ageRaw.map(v => parseFloat(v)).filter(v => !isNaN(v));
+      const avgAge = ageNums.length > 0 ? Math.round(ageNums.reduce((a, b) => a + b, 0) / ageNums.length) : null;
+      insights.push({
+        metric: avgAge !== null ? avgAge + ' años' : '—',
+        kind: 'info',
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+        title: 'Perfil demográfico clave',
+        body: `La edad promedio del consumidor es de <strong>${avgAge !== null ? avgAge : '—'} años</strong>, lo que permite ajustar estrategias de marketing y distribución para maximizar el impacto en los puntos de venta con mayor presencia de este segmento.`
+      });
+
+      container.innerHTML = '';
+      insights.forEach(ins => {
+        const t = tone(ins.kind);
+        const card = document.createElement('div');
+        card.className = 'insight-card';
+        card.style.setProperty('--insight-color', t.color);
+        card.style.setProperty('--insight-bg', t.bg);
+        card.innerHTML = `
+          <div class="insight-head">
+            <div class="insight-icon">${ins.icon}</div>
+            <div class="insight-metric">${ins.metric}</div>
+          </div>
+          <div class="insight-title">${ins.title}</div>
+          <div class="insight-body">${ins.body}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ── NPS RENDERER ──
+    function renderNPS(arr) {
+      const nums = arr.map(v => parseInt(v)).filter(v => !isNaN(v) && v >= 1 && v <= 10);
+      const total = nums.length;
+      if (total === 0) return;
+
+      const proCount  = nums.filter(v => v >= 9).length;
+      const passCount = nums.filter(v => v >= 7 && v <= 8).length;
+      const detCount  = nums.filter(v => v <= 6).length;
+
+      const proPct  = Math.round(proCount  / total * 100);
+      const passPct = Math.round(passCount / total * 100);
+      const detPct  = Math.round(detCount  / total * 100);
+      const nps     = proPct - detPct;
+
+      document.getElementById('npsScore').textContent    = (nps >= 0 ? '+' : '') + nps;
+      document.getElementById('npsProPct').textContent   = proPct  + '%';
+      document.getElementById('npsPassPct').textContent  = passPct + '%';
+      document.getElementById('npsDetPct').textContent   = detPct  + '%';
+      document.getElementById('npsProDesc').textContent  = `${proCount.toLocaleString('es-ES')} respuestas · 9–10`;
+      document.getElementById('npsPassDesc').textContent = `${passCount.toLocaleString('es-ES')} respuestas · 7–8`;
+      document.getElementById('npsDetDesc').textContent  = `${detCount.toLocaleString('es-ES')} respuestas · 1–6`;
+
+      document.getElementById('npsBarDet').style.width  = detPct  + '%';
+      document.getElementById('npsBarPas').style.width  = passPct + '%';
+      document.getElementById('npsBarPro').style.width  = proPct  + '%';
+      document.getElementById('npsBarDetPct').textContent  = detPct  + '%';
+      document.getElementById('npsBarPassPct').textContent = passPct + '%';
+      document.getElementById('npsBarProPct').textContent  = proPct  + '%';
+    }
+
+    // ── CONSUMPTION CONSTELLATION RENDERER ──
+    function renderConstellation(arr, map) {
+      const total = arr.length;
+      if (total === 0) return;
+
+      // Normalize labels to categories
+      const personalLabels = ['Sólo yo', 'Solo yo', 'Mi hijo/a', 'Mi pareja', 'Un amigo/a', 'Un amigo'];
+      const sharedLabels = ['Lo he compartido', 'Otra persona'];
+      const excludeLabels = ['Aún no lo he probado', 'Aun no lo he probado'];
+
+      function matchesAny(val, targets) {
+        const n = norm(val);
+        return targets.some(t => norm(t) === n || n.includes(norm(t)));
+      }
+
+      // Build sorted entries for bubbles
+      const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+
+      // Assign bubble data (top 5 categories)
+      const bubblePositions = ['b-self', 'b-family', 'b-partner', 'b-friends', 'b-work'];
+      const bubbleSizes = ['bubble-main', 'bubble-md', 'bubble-md', 'bubble-sm', 'bubble-xs'];
+      const bubbleDelays = [0, 0.8, 1.6, 2.4, 3.2];
+
+      const mapEl = document.getElementById('constellationMap');
+      if (!mapEl) return;
+      mapEl.innerHTML = '';
+
+      entries.slice(0, 5).forEach((entry, idx) => {
+        const [label, count] = entry;
+        const p = pct(count, total);
+        const bubble = document.createElement('div');
+        bubble.className = `bubble ${bubbleSizes[idx]} ${bubblePositions[idx]}`;
+        bubble.style.animationDelay = bubbleDelays[idx] + 's';
+        bubble.innerHTML = `
+          <div class="bubble-value">${p}%</div>
+          <div class="bubble-label">${label}</div>
+        `;
+        mapEl.appendChild(bubble);
+      });
+
+      // Add connection lines between bubbles
+      const linePositions = [
+        { top: '52%', left: '28%', width: '90px', transform: 'rotate(-25deg)' },
+        { top: '40%', left: '50%', width: '80px', transform: 'rotate(15deg)' },
+        { top: '62%', left: '32%', width: '70px', transform: 'rotate(35deg)' },
+        { top: '55%', left: '48%', width: '60px', transform: 'rotate(-10deg)' }
+      ];
+      linePositions.forEach(pos => {
+        const line = document.createElement('div');
+        line.className = 'connection-line';
+        Object.assign(line.style, pos);
+        line.style.height = '2px';
+        mapEl.appendChild(line);
+      });
+
+      // ── Social Consumption Index ──
+      // Exclude "Aún no lo he probado"
+      const filteredArr = arr.filter(v => !matchesAny(v, excludeLabels));
+      const filteredTotal = filteredArr.length;
+
+      let personalCount = 0;
+      let sharedCount = 0;
+
+      filteredArr.forEach(v => {
+        if (matchesAny(v, personalLabels)) personalCount++;
+        else if (matchesAny(v, sharedLabels)) sharedCount++;
+      });
+
+      const personalPct = total > 0 ? Math.round(personalCount / total * 100) : 0;
+      const sharedPct = total > 0 ? Math.round(sharedCount / total * 100) : 0;
+
+      document.getElementById('sciPersonalPct').textContent = personalPct + '%';
+      document.getElementById('sciDesc').textContent = `Consumo personal vs compartido (sobre total de respuestas)`;
+      document.getElementById('sciLegendPersonal').textContent = `Consumo personal ${personalPct}%`;
+      document.getElementById('sciLegendShared').textContent = `Compartido con otros ${sharedPct}%`;
+
+      const barPersonal = document.querySelector('.social-bar-personal');
+      const barShared = document.querySelector('.social-bar-shared');
+      if (barPersonal) barPersonal.style.width = personalPct + '%';
+      if (barShared) barShared.style.width = sharedPct + '%';
+
+      // Top consumer card
+      if (entries.length > 0) {
+        const [topLabel, topCount] = entries[0];
+        const topPct = pct(topCount, total);
+        document.getElementById('cstTopValue').textContent = topPct + '%';
+        document.getElementById('cstTopDesc').textContent = `"${topLabel}" es la respuesta más frecuente con ${topCount} respuestas.`;
+      }
+
+      // ── BENTO KPI CARDS ──
+      const bentoEl = document.getElementById('constellationBento');
+      if (!bentoEl) return;
+
+      const bentoCards = [];
+
+      // Card 1: Total responses
+      bentoCards.push({
+        label: 'Respuestas',
+        value: total.toLocaleString('es-ES'),
+        desc: 'Total de respuestas a esta pregunta'
+      });
+
+      // Card 2: Personal consumption
+      bentoCards.push({
+        label: 'Consumo personal',
+        value: personalCount.toLocaleString('es-ES'),
+        desc: `Mi hijo/a + Mi pareja + Sólo yo + Un amigo/a (${personalPct}% del total)`
+      });
+
+      // Card 3: Shared consumption
+      bentoCards.push({
+        label: 'Compartido',
+        value: sharedPct + '%',
+        desc: `${sharedCount} de ${filteredTotal} lo compartieron`
+      });
+
+      // Card 4: Not tried yet
+      const notTriedCount = arr.filter(v => matchesAny(v, excludeLabels)).length;
+      const notTriedPct = total > 0 ? Math.round(notTriedCount / total * 100) : 0;
+      bentoCards.push({
+        label: 'Aún sin probar',
+        value: notTriedPct + '%',
+        desc: `${notTriedCount} personas aún no lo probaron`
+      });
+
+      // Card 5: Number of distinct categories
+      bentoCards.push({
+        label: 'Categorías',
+        value: entries.length,
+        desc: 'Tipos distintos de consumo detectados'
+      });
+
+      // Card 6: Sharing ratio
+      const ratio = personalCount > 0 ? (sharedCount / personalCount).toFixed(2) : '—';
+      bentoCards.push({
+        label: 'Ratio compartido/personal',
+        value: ratio,
+        desc: 'Cuántas veces se comparte por cada consumo personal'
+      });
+
+      bentoEl.innerHTML = '';
+      bentoCards.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'cst-bento-card';
+        card.innerHTML = `
+          <div class="cst-bento-label">${c.label}</div>
+          <div class="cst-bento-value">${c.value}</div>
+          <div class="cst-bento-desc">${c.desc}</div>
+        `;
+        bentoEl.appendChild(card);
+      });
+    }
+
+    // ── FILTER ──
+    function getFiltered() {
+      const g = document.getElementById('fGender').value;
+      const a = document.getElementById('fAge').value;
+      const s = document.getElementById('fSabor').value;
+      const genderIdx = COL['_gender'] !== undefined ? COL['_gender'] : -1;
+      const ageIdx = COL['_age'] !== undefined ? COL['_age'] : -1;
+      const saborIdx = getIdx('ve8Za9rADzmlCILMzXOV');
+
+      return allRows.filter(r => {
+        if (g && genderIdx >= 0) {
+          const v = norm((r[genderIdx] || '').toString());
+          const isF = v.startsWith('f') || v === 'mujer' || v === 'femenino';
+          const isM = v.startsWith('m') || v === 'hombre' || v === 'masculino';
+          if (g === 'F' && !isF) return false;
+          if (g === 'M' && !isM) return false;
+        }
+        if (a && ageIdx >= 0) {
+          const ag = ageGroup((r[ageIdx] || '').toString());
+          if (!ag || ag !== a) return false;
+        }
+        if (s && saborIdx >= 0) {
+          const sv = (r[saborIdx] || '').toString().trim();
+          if (sv !== s) return false;
+        }
+        return true;
+      });
+    }
+
+    function populateSaborFilter() {
+      const saborIdx = getIdx('ve8Za9rADzmlCILMzXOV');
+      if (saborIdx < 0) return;
+      const saborArr = allRows.map(r => (r[saborIdx] || '').toString().trim()).filter(v => v !== '');
+      const unique = [...new Set(saborArr)].sort();
+      const sel = document.getElementById('fSabor');
+      sel.innerHTML = '<option value="">Todos</option>';
+      unique.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+    }
+
+    // ── GSHEET LOADER (multi-strategy: CSV → gviz → JSONP → pubhtml) ──
+
+    // Lightweight CSV parser (no external dependency)
+    function parseCSVLine(line) {
+      const result = []; let cell = ''; let inQuote = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (inQuote) {
+          if (c === '"' && line[i + 1] === '"') { cell += '"'; i++; }
+          else if (c === '"') inQuote = false;
+          else cell += c;
+        } else {
+          if (c === '"') inQuote = true;
+          else if (c === ',') { result.push(cell); cell = ''; }
+          else cell += c;
+        }
+      }
+      result.push(cell);
+      return result;
+    }
+    function parseCSVText(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+      if (lines.length < 2) throw new Error('No data');
+      return { headers: parseCSVLine(lines[0]), rows: lines.slice(1).map(l => parseCSVLine(l)) };
+    }
+
+    // Strategy 1: CSV export
+    async function loadCSV(url) {
+      const res = await fetch(url, { cache: 'no-cache', credentials: 'omit', redirect: 'follow' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      if (text.trim().startsWith('<!') || text.includes('<!DOCTYPE')) throw new Error('HTML_RESPONSE');
+      if (text.trim().length < 10) throw new Error('Empty');
+      return parseCSVText(text);
+    }
+
+    // Strategy 2: gviz/tq JSON (fetch)
+    function stripGviz(raw) { const t = raw.trim(); const m = t.match(/^[^(]*\((.*)\);?$/s); return m ? m[1] : t; }
+    function parseGviz(raw) {
+      const j = JSON.parse(stripGviz(raw));
+      return {
+        headers: j.table.cols.map(c => c.label || c.id || ''),
+        rows: j.table.rows.map(r => r.c.map(c => c ? (c.v ?? c.f ?? '') : ''))
+      };
+    }
+    async function loadGviz(url) {
+      const u = url + (url.includes('?') ? '&' : '?') + 'tqx=out:json';
+      const res = await fetch(u, { cache: 'no-cache', credentials: 'omit', redirect: 'follow' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      if (text.trim().startsWith('<!') || text.includes('<!DOCTYPE')) throw new Error('HTML_RESPONSE');
+      return parseGviz(text);
+    }
+
+    // Strategy 3: JSONP (bypasses CORS)
+    function loadJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cb = '__gsh_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+        let timeout;
+        window[cb] = data => {
+          cleanup();
+          if (!data) reject(new Error('Empty'));
+          else { try { resolve(parseGviz(JSON.stringify(data))); } catch (e) { reject(e); } }
+        };
+        const u = url + (url.includes('?') ? '&' : '?') + 'tqx=responseHandler:' + cb;
+        const s = document.createElement('script'); s.src = u; s.async = true;
+        s.onerror = () => { cleanup(); reject(new Error('JSONP_ERROR')); };
+        timeout = setTimeout(() => { cleanup(); reject(new Error('JSONP_TIMEOUT')); }, 15000);
+        function cleanup() { clearTimeout(timeout); delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
+        document.head.appendChild(s);
+      });
+    }
+
+    // Strategy 4: Parse pubhtml HTML table (last resort)
+    async function loadPubHTML(url) {
+      const res = await fetch(url, { cache: 'no-cache', credentials: 'omit', redirect: 'follow' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const table = doc.querySelector('table');
+      if (!table) throw new Error('No table');
+      const trs = table.querySelectorAll('tr');
+      if (trs.length < 2) throw new Error('No rows');
+      let hIdx = 0;
+      for (let i = 0; i < trs.length; i++) {
+        const cells = trs[i].querySelectorAll('td, th');
+        if (Array.from(cells).some(c => c.textContent.trim().length > 0)) { hIdx = i; break; }
+      }
+      const headers = Array.from(trs[hIdx].querySelectorAll('td, th')).map(c => c.textContent.trim());
+      const rows = [];
+      for (let i = hIdx + 1; i < trs.length; i++) {
+        const row = Array.from(trs[i].querySelectorAll('td, th')).map(c => c.textContent.trim());
+        if (row.some(v => v !== '')) rows.push(row);
+      }
+      if (rows.length === 0) throw new Error('No data rows');
+      return { headers, rows };
+    }
+
+    function showErrorBanner(msg, detail = '') {
+      let banner = document.getElementById('dataBanner');
+      if (!banner) { banner = document.createElement('div'); banner.id = 'dataBanner'; document.body.appendChild(banner); }
+      banner.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><div style="color:#fff">${msg}</div>${detail ? `<div style="color:#94a3b8;font-size:11px;margin-top:2px">${detail}</div>` : ''}</div><button onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:16px;line-height:1;padding:0 0 0 8px">✕</button>`;
+    }
+
+    async function fetchData() {
+      const errors = [];
+      try {
+        let result;
+        const strategies = [
+          { name: 'CSV', fn: () => loadCSV(CSV_URL) },
+          { name: 'gviz', fn: () => loadGviz(GVIZ_URL) },
+          { name: 'JSONP', fn: () => loadJsonp(GVIZ_URL) },
+          { name: 'pubhtml', fn: () => loadPubHTML(PUBHTML_URL) },
+        ];
+        for (const s of strategies) {
+          try {
+            console.log(`[Loader] Trying ${s.name}...`);
+            result = await s.fn();
+            console.log(`[Loader] ${s.name} OK ✓`, result.headers.length, 'cols,', result.rows.length, 'rows');
+            break;
+          } catch (err) {
+            errors.push(s.name + ': ' + err.message);
+            console.warn(`[Loader] ${s.name} failed:`, err.message);
+          }
+        }
+        if (!result || !result.rows || result.rows.length === 0) throw new Error('ALL_FAILED');
+
+        allHeaders = result.headers;
+        detectColumns(allHeaders);
+        allRows = result.rows;
+        console.log('[Loader] Headers:', allHeaders);
+        console.log('[Loader] Column map:', JSON.stringify(COL));
+        console.log('[Loader] Sample row:', allRows[0]);
+        console.log('[Loader] Total rows:', allRows.length);
+
+        buildDynamicCharts();
+        populateSaborFilter();
+        render(getFiltered());
+        const b = document.getElementById('dataBanner'); if (b) b.remove();
+        const now = new Date();
+        document.getElementById('lastUpdate').textContent = `Actualizado ${now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`;
+      } catch (e) {
+        console.error('[Loader] All failed:', errors);
+        const isFile = location.protocol === 'file:';
+        let msg, detail;
+        if (isFile) {
+          msg = 'Abre el dashboard desde un servidor web';
+          detail = 'file:// bloquea peticiones externas. Usa «npx serve» o súbelo a hosting.';
+        } else {
+          msg = 'Error cargando datos del Google Sheet';
+          detail = errors.join(' · ');
+        }
+        showErrorBanner(msg, detail);
+        document.getElementById('lastUpdate').textContent = 'Error';
+      }
+    }
+
+    // ── EVENTS ──
+    ['fGender', 'fAge', 'fSabor'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => render(getFiltered()));
+    });
+    document.getElementById('lastUpdate').title = 'Haz clic para recargar';
+    document.getElementById('lastUpdate').addEventListener('click', fetchData);
+
+    // PDF
+    document.getElementById('downloadPdfBtn').addEventListener('click', async function () {
+      const btn = this; const orig = btn.innerHTML;
+      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Generando…';
+      btn.disabled = true;
+      try {
+        const { jsPDF } = window.jspdf; const pdf = new jsPDF('p', 'mm', 'a4');
+        const pdfW = 210, mg = 12, usable = pdfW - mg * 2;
+        let y = mg + 8;
+        const blocks = Array.from(document.querySelector('.main').children).filter(el => !el.classList.contains('filter-bar') && el.tagName !== 'SCRIPT');
+        for (const block of blocks) {
+          const canvas = await html2canvas(block, { scale: 1.5, useCORS: true, backgroundColor: '#f6f7f9' });
+          const img = canvas.toDataURL('image/jpeg', .85); const dh = canvas.height * (usable / canvas.width);
+          if (y + dh > 297 - mg) { pdf.addPage(); y = mg; }
+          pdf.addImage(img, 'JPEG', mg, y, usable, dh); y += dh + 4;
+        }
+        pdf.save('Resultados_SMINT_Flat.pdf');
+      } catch (err) { console.error(err); alert('Error al generar el PDF.'); }
+      finally { btn.innerHTML = orig; btn.disabled = false; }
+    });
+
+    // SCROLL PROGRESS
+    window.addEventListener('scroll', () => {
+      const ws = document.body.scrollTop || document.documentElement.scrollTop;
+      const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('scrollProgress').style.width = (ws / h * 100) + '%';
+    });
+
+    // STICKY FILTER
+    const fb = document.querySelector('.filter-bar');
+    if (fb) {
+      const obs = new IntersectionObserver(([e]) => { fb.classList.toggle('is-sticky', e.intersectionRatio < 1); }, { threshold: [1], rootMargin: '-65px 0px 0px 0px' });
+      obs.observe(fb);
+    }
+
+    // RESIZE
+    let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (allRows.length > 0) render(getFiltered()); }, 250); });
+
+    // LIGHTBOX
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox'); const img = document.getElementById('lightboxImg');
+      img.src = src;
+      requestAnimationFrame(() => { lb.classList.add('active'); });
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox'); lb.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('lightbox').addEventListener('click', function (e) { if (e.target === this || e.target === document.querySelector('.lightbox-content')) closeLightbox(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    // INIT
+    document.getElementById('lastUpdate').textContent = 'Cargando…';
+    fetchData();
+    setInterval(fetchData, 24 * 60 * 60 * 1000);
+  </script>
+</body>
+
+</html>
